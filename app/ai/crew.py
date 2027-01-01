@@ -27,6 +27,7 @@ from app.utils.logger import logger
 def _fallback_analysis_dict(
     ingredients: list[str] | None = None,
     health_profile: dict | None = None,
+    allergen_declarations: list[str] | None = None,
 ) -> dict[str, Any]:
     base = {
         "health_score": 50,
@@ -40,8 +41,13 @@ def _fallback_analysis_dict(
             "Please try scanning again."
         ),
     }
-    if ingredients:
-        scored = apply_deterministic_scoring(base, ingredients, health_profile)
+    if ingredients or allergen_declarations:
+        scored = apply_deterministic_scoring(
+            base,
+            ingredients or [],
+            health_profile,
+            allergen_declarations=allergen_declarations,
+        )
         # Keep neutral fallback score when no LLM classifications exist unless allergy matched.
         if scored["score_breakdown"]["allergy_risk_override"]:
             return scored
@@ -80,6 +86,7 @@ def run_analysis(
     health_profile: dict | None = None,
     web_context: str = "",
     sources: list[dict] | None = None,
+    allergen_declarations: list[str] | None = None,
 ) -> dict[str, Any]:
     from app.services.web_search_service import web_search_service
 
@@ -148,7 +155,12 @@ Analyze the following product ingredients and produce the required JSON assessme
                     and isinstance(parsed.get("summary"), str)
                     and parsed.get("summary", "").strip()
                 ):
-                    scored = apply_deterministic_scoring(parsed, ingredients, health_profile)
+                    scored = apply_deterministic_scoring(
+                        parsed,
+                        ingredients,
+                        health_profile,
+                        allergen_declarations=allergen_declarations,
+                    )
                     logger.info(
                         "Analysis completed using {} — deterministic score={} risk={} unscored={}",
                         model_name,
@@ -198,13 +210,22 @@ Analyze the following product ingredients and produce the required JSON assessme
             raw_out = future.result(timeout=25.0)
         except FuturesTimeoutError:
             logger.error("CrewAI fallback timed out after 25s; returning deterministic fallback")
-            return _fallback_analysis_dict(ingredients=ingredients, health_profile=health_profile)
+            return _fallback_analysis_dict(
+                ingredients=ingredients,
+                health_profile=health_profile,
+                allergen_declarations=allergen_declarations,
+            )
         finally:
             executor.shutdown(wait=False, cancel_futures=True)
 
         parsed = _extract_json_dict(str(raw_out))
         if parsed:
-            scored = apply_deterministic_scoring(parsed, ingredients, health_profile)
+            scored = apply_deterministic_scoring(
+                parsed,
+                ingredients,
+                health_profile,
+                allergen_declarations=allergen_declarations,
+            )
             logger.info(
                 "CrewAI fallback completed — deterministic score={} risk={}",
                 scored["health_score"],
@@ -214,4 +235,8 @@ Analyze the following product ingredients and produce the required JSON assessme
     except Exception as exc:
         logger.error("CrewAI fallback also failed: {}", exc)
 
-    return _fallback_analysis_dict(ingredients=ingredients, health_profile=health_profile)
+    return _fallback_analysis_dict(
+        ingredients=ingredients,
+        health_profile=health_profile,
+        allergen_declarations=allergen_declarations,
+    )

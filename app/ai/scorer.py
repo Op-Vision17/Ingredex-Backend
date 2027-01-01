@@ -47,18 +47,43 @@ CONDITION_PENALTY = -20
 DIET_PENALTY = -15
 GOAL_SUPPORT_BONUS = 5
 
-# Cap total ingredient-level beneficial bonuses so trace spices cannot mask junk or conflicts.
+# Balanced category caps:
+# - harmful (-25 each) and allergy_conflict (-30 each) stay UNCAPPED for safety.
+# - moderate (-10) capped at -40, mild (-4) capped at -16 so normal snacks aren't crushed to 1.
+# - beneficial (+5) and goal_support (+5) capped at +10 so trace spices can't mask conflicts.
 MAX_BENEFICIAL_BONUS = 10
+MAX_GOAL_SUPPORT_BONUS = 10
+MAX_MILD_PENALTY = -16
+MAX_MODERATE_PENALTY = -40
+
+_ABSENCE_VIOLATION_RE = re.compile(
+    r"\b(?:lacks?|missing|absence\s+of|does\s+not\s+contain|doesn['’]t\s+contain|"
+    r"no\s+(?:dal|dals|pulses|lentils|fiber|fibre|protein|whole\s+grains?)|"
+    r"low\s+in\s+(?:protein|fiber|fibre|nutrients))\b",
+    flags=re.IGNORECASE,
+)
 
 # Canonical anchor overrides for unambiguous staples to prevent LLM tier drift across runs.
 ANCHOR_CATEGORIES: dict[str, str] = {
-    # Neutral (0) — benign vitamins / natural antioxidants (prevent false-positive penalties)
+    # Neutral (0) — benign vitamins, natural antioxidants, whole base veggies, natural flavours
     "ascorbic acid": "neutral",
     "riboflavin": "neutral",
     "mixed tocopherols": "neutral",
     "tocopherols": "neutral",
     "beta-carotene": "neutral",
     "beta carotene": "neutral",
+    "potato": "neutral",
+    "potatoes": "neutral",
+    "tomato powder": "neutral",
+    "onion powder": "neutral",
+    "garlic powder": "neutral",
+    "natural flavour": "neutral",
+    "natural flavor": "neutral",
+    "natural flavours": "neutral",
+    "natural flavors": "neutral",
+    "natural flavours and natural flavouring substances": "neutral",
+    "natural flavors and natural flavoring substances": "neutral",
+    "water": "neutral",
     # Mild (-4)
     "salt": "mild",
     "iodised salt": "mild",
@@ -82,6 +107,9 @@ ANCHOR_CATEGORIES: dict[str, str] = {
     "invert sugar syrup": "moderate",
     "palm oil": "moderate",
     "palmolein oil": "moderate",
+    "refined palm oil": "moderate",
+    "refined palmolein": "moderate",
+    "refined palmolein oil": "moderate",
     "monosodium glutamate": "moderate",
     "refined wheat flour": "moderate",
     "maida": "moderate",
@@ -212,6 +240,40 @@ def _map_risk_level(score: int, allergy_triggered: bool) -> str:
     return "High"
 
 
+def _is_absence_violation(text: str) -> bool:
+    """Return True if a conflict/violation penalizes a *missing* recommended food rather than a present risk."""
+    return bool(_ABSENCE_VIOLATION_RE.search(text or ""))
+
+
+def _count_diet_restrictions(health_profile: dict[str, Any] | None) -> int:
+    """Estimate number of distinct restriction clauses in diet_recommendations (ignoring purely positive goals)."""
+    if not health_profile:
+        return 0
+    raw = str(health_profile.get("diet_recommendations") or "").strip()
+    if not raw or raw.lower() in {"none", "n/a", "nil"}:
+        return 0
+    positive_only = re.compile(
+        r"^(?:consume|eat|include|add|increase|drink)\s+more\b",
+        flags=re.IGNORECASE,
+    )
+    clauses = [c.strip() for c in re.split(r"[,;|\n]+|\band\b", raw, flags=re.IGNORECASE) if c.strip()]
+    restrictions = [c for c in clauses if not positive_only.match(c)]
+    return len(restrictions)
+
+
+def _filter_and_cap_list(items: list[str], *, drop_absence: bool, max_count: int | None) -> list[str]:
+    """Optionally filter absence-style entries and enforce an upper count cap."""
+    out: list[str] = []
+    for item in items:
+        if drop_absence and _is_absence_violation(item):
+            logger.info("Dropping absence-based violation from scoring: {!r}", item)
+            continue
+        out.append(item)
+        if max_count is not None and len(out) >= max_count:
+            break
+    return out
+
+
 # ==============================================================================
 # Core Calculation
 # ==============================================================================
@@ -221,9 +283,11 @@ def calculate_deterministic_score(
     ingredient_classifications: list[dict[str, Any]] | None = None,
     profile_conflicts: dict[str, Any] | None = None,
     health_profile: dict[str, Any] | None = None,
+    allergen_declarations: list[str] | None = None,
 ) -> dict[str, Any]:
     """Compute health_score, risk_level, verdict metadata, and audit breakdown."""
     applied_rules: list[dict[str, Any]] = []
+    allergen_norm_set = {_canonical_token(a) for a in (allergen_declarations or []) if a}
 
     # 1. Deduplicate LLM ingredient classifications (keep highest severity per ingredient)
     classified: dict[str, dict[str, Any]] = {}
@@ -234,6 +298,10 @@ def calculate_deterministic_score(
         if not raw_name:
             continue
         key = _canonical_token(raw_name)
+        # Skip allergen footer tokens mistakenly emitted as ingredients (e.g. 'milk wheat', 'contains soy').
+        if key.startswith("contains ") or key.startswith("may contain ") or key in allergen_norm_set:
+            logger.info("Skipping allergen footer token from ingredient scoring: {!r}", raw_name)
+            continue
         category = ANCHOR_CATEGORIES.get(key) or _normalize_category(entry.get("category"))
         reason = str(entry.get("reason", "")).strip()
 
@@ -246,19 +314,35 @@ def calculate_deterministic_score(
             }
 
     beneficial_bonus_used = 0
-    for key, info in classified.items():
-        pts = CATEGORY_POINTS[info["category"]]
-        if info["category"] == "beneficial":
+    mild_penalty_used = 0
+    moderate_penalty_used = 0
+    for key in sorted(classified.keys()):
+        info = classified[key]
+        cat = info["category"]
+        pts = CATEGORY_POINTS[cat]
+        if cat == "beneficial":
             remaining = MAX_BENEFICIAL_BONUS - beneficial_bonus_used
             if remaining <= 0:
                 continue
             pts = min(pts, remaining)
             beneficial_bonus_used += pts
+        elif cat == "mild":
+            remaining = MAX_MILD_PENALTY - mild_penalty_used  # negative number or 0
+            if remaining >= 0:
+                continue
+            pts = max(pts, remaining)
+            mild_penalty_used += pts
+        elif cat == "moderate":
+            remaining = MAX_MODERATE_PENALTY - moderate_penalty_used  # negative number or 0
+            if remaining >= 0:
+                continue
+            pts = max(pts, remaining)
+            moderate_penalty_used += pts
         if pts != 0:
             applied_rules.append(
                 {
                     "ingredient": info["ingredient"],
-                    "category": info["category"],
+                    "category": cat,
                     "points": pts,
                     "reason": info["reason"],
                 }
@@ -281,7 +365,8 @@ def calculate_deterministic_score(
 
     allergy_matches = _dedupe_strings(conflicts.get("allergy_matches"))
     allergy_norm_keys = [_canonical_token(a) for a in allergy_matches]
-    for ing_norm, allergy_norm in _find_direct_allergy_matches(ingredients, health_profile):
+    allergy_search_pool = list(ingredients) + list(allergen_declarations or [])
+    for ing_norm, allergy_norm in _find_direct_allergy_matches(allergy_search_pool, health_profile):
         already_covered = any(
             (ing_norm in k or k in ing_norm or allergy_norm in k or k in allergy_norm)
             for k in allergy_norm_keys
@@ -290,8 +375,27 @@ def calculate_deterministic_score(
             allergy_matches.append(ing_norm)
             allergy_norm_keys.append(ing_norm)
 
-    condition_conflicts = _dedupe_strings(conflicts.get("condition_conflicts"))
-    diet_violations = _dedupe_strings(conflicts.get("diet_violations"))
+    # Cap condition conflicts to 1 per unique medical condition in user's profile.
+    user_conditions = [
+        c for c in ((health_profile or {}).get("medical_conditions") or []) if str(c).strip()
+    ]
+    max_conditions = len(user_conditions) if user_conditions else None
+    condition_conflicts = _filter_and_cap_list(
+        _dedupe_strings(conflicts.get("condition_conflicts")),
+        drop_absence=True,
+        max_count=max_conditions,
+    )
+
+    # Block absence-based diet violations ('lacks dal') and cap by distinct restriction clauses.
+    restriction_count = _count_diet_restrictions(health_profile)
+    max_diet = restriction_count if health_profile is not None else None
+    diet_violations = _filter_and_cap_list(
+        _dedupe_strings(conflicts.get("diet_violations")),
+        drop_absence=True,
+        max_count=max_diet,
+    )
+
+    # Cap goal support bonuses to MAX_GOAL_SUPPORT_BONUS.
     goal_supports = _dedupe_strings(conflicts.get("goal_supports"))
 
     for item in allergy_matches:
@@ -321,12 +425,18 @@ def calculate_deterministic_score(
                 "reason": "Violates your dietary goals or restrictions.",
             }
         )
+    goal_bonus_used = 0
     for item in goal_supports:
+        remaining = MAX_GOAL_SUPPORT_BONUS - goal_bonus_used
+        if remaining <= 0:
+            break
+        pts = min(GOAL_SUPPORT_BONUS, remaining)
+        goal_bonus_used += pts
         applied_rules.append(
             {
                 "ingredient": item,
                 "category": "goal_support",
-                "points": GOAL_SUPPORT_BONUS,
+                "points": pts,
                 "reason": "Supports your dietary goals.",
             }
         )
@@ -396,6 +506,7 @@ def apply_deterministic_scoring(
     parsed: dict[str, Any],
     ingredients: list[str],
     health_profile: dict[str, Any] | None = None,
+    allergen_declarations: list[str] | None = None,
 ) -> dict[str, Any]:
     """Override LLM output with Python-calculated score, risk level, and breakdown."""
     result = calculate_deterministic_score(
@@ -403,6 +514,7 @@ def apply_deterministic_scoring(
         ingredient_classifications=parsed.get("ingredient_classifications"),
         profile_conflicts=parsed.get("profile_conflicts"),
         health_profile=health_profile,
+        allergen_declarations=allergen_declarations,
     )
 
     updated = dict(parsed)

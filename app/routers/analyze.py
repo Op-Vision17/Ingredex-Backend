@@ -6,7 +6,11 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.ai.preprocessor import compute_analysis_cache_key, normalize_ingredients
+from app.ai.preprocessor import (
+    compute_analysis_cache_key,
+    extract_allergen_declarations,
+    normalize_ingredients,
+)
 from app.database import get_db
 from app.dependencies import get_current_user
 from app.models.product_scan import ProductScan
@@ -36,6 +40,7 @@ async def analyze_ingredients(
         body.product_name,
     )
 
+    allergen_declarations = extract_allergen_declarations(body.ingredients)
     normalized = normalize_ingredients(body.ingredients)
     if not normalized:
         raise HTTPException(
@@ -97,6 +102,7 @@ async def analyze_ingredients(
             current_user.health_profile,
             web_context,
             sources,
+            allergen_declarations,
         )
     except Exception as exc:
         logger.exception("Crew analysis failed: {}", exc)

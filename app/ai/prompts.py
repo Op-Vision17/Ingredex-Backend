@@ -66,10 +66,17 @@ INGREDIENTS LIST:
 
 INGREDIENT CATEGORIZATION RULES (classify EVERY ingredient in the list into EXACTLY ONE category):
 1. "harmful": Toxic additives & harmful chemicals (e.g. INS 133 / Brilliant Blue, Tartrazine / Yellow 5, Red 40, TBHQ, BHA, BHT, Potassium Bromate, Trans Fats, Hydrogenated Oils, High Fructose Corn Syrup). Do NOT classify plain sugar/refined sugar as harmful.
-2. "moderate": Moderate concerns & refined oils/sugars (e.g. Palm / Palmolein Oil, Refined Wheat Flour / Maida, Refined Bleached Sugar, Sugar, Artificial Sweeteners, MSG, Sodium Nitrite, High Saturated Fat).
-3. "mild": Mild processing agents & added salts/flavors (e.g. Preservative INS 211, Emulsifier INS 471, Salt / Iodised Salt / Sea Salt / Rock Salt, Acidity Regulators, Citric Acid, Artificial Flavors). Do NOT classify plain salts as moderate.
+2. "moderate": Moderate concerns & refined oils/sugars (e.g. Palm / Palmolein Oil, Refined Palmolein, Refined Wheat Flour / Maida, Refined Bleached Sugar, Sugar, Artificial Sweeteners, MSG, Sodium Nitrite, High Saturated Fat).
+3. "mild": Mild processing agents & added salts/artificial flavors (e.g. Preservative INS 211, Emulsifier INS 471, Salt / Iodised Salt / Iodized Salt / Sea Salt / Rock Salt, Acidity Regulators, Citric Acid, Artificial/Nature-Identical Flavors). Do NOT classify plain salts as moderate.
 4. "beneficial": Substantial wholesome whole foods only (e.g. Whole Pulses/Lentils, Oats, Nuts, Seeds, Unsweetened Cocoa Solids/Powder). Do NOT mark trace spices or seasonings as beneficial.
-5. "neutral": Benign everyday base ingredients and trace spices/seasonings (e.g. Water, Rice Flour, Vinegar, Spices, Garlic Powder, Chilli Powder, Asafoetida, Turmeric Powder, Cumin, Coriander, Cardamom, Clove, Cinnamon, Nutmeg).
+5. "neutral": Benign everyday base ingredients, vitamins/antioxidants, natural flavours, and trace spices/seasonings (e.g. Water, Potato, Rice Flour, Vinegar, Natural Flavours, Ascorbic Acid, Riboflavin, Tocopherols, Beta-Carotene, Spices, Garlic/Onion/Tomato/Chilli Powder, Asafoetida, Turmeric, Cumin, Coriander, Cardamom, Clove, Cinnamon, Nutmeg).
+
+PROFILE CONFLICT RULES:
+- allergy_matches: include ingredients matching the user's allergies (including derivatives like whey for milk allergy).
+- condition_conflicts: output at most ONE concise conflict entry per listed medical condition (do NOT split one condition like Diabetes into two separate entries).
+- diet_violations: ONLY list ingredients PRESENT in the product that actively violate a restriction (e.g. sugar for low-sugar diet, milk for vegan diet). NEVER log the absence of a recommended food (e.g. NEVER write "lacks dal/pulses/protein/fiber").
+- goal_supports: list ingredients present that support the user's positive goals.
+- Do NOT include allergen footer lines like "CONTAINS SOY, MILK, WHEAT" inside ingredient_classifications.
 
 IMPORTANT:
 - Do NOT calculate a numeric health score or invent a risk tier; the backend computes health_score and risk_level deterministically from your ingredient_classifications and profile_conflicts.

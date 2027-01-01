@@ -13,7 +13,11 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from app.ai.crew import run_analysis
-from app.ai.preprocessor import compute_analysis_cache_key
+from app.ai.preprocessor import (
+    compute_analysis_cache_key,
+    extract_allergen_declarations,
+    normalize_ingredients,
+)
 from app.ai.scorer import apply_deterministic_scoring, calculate_deterministic_score
 from app.schemas.analysis import AnalysisResult
 
@@ -317,4 +321,118 @@ def test_benign_vitamins_anchored_neutral() -> None:
 
 def test_cache_key_versioned() -> None:
     key = compute_analysis_cache_key(["sugar", "oats"], None)
-    assert key.startswith("v3:")
+    assert key.startswith("v4:")
+
+
+def test_masala_chips_parsing_strips_footer_and_percents_while_keeping_allergens() -> None:
+    raw = (
+        "INGREDIENTS: POTATO (60.0%), REFINED PALMOLEIN, "
+        "SEASONING (IODIZED SALT, RED CHILLI POWDER (1.1%), MALTODEXTRIN, "
+        "*SPICES AND CONDIMENTS, ONION POWDER, REFINED WHEAT FLOUR (MAIDA), "
+        "NATURE IDENTICAL FLAVOURING SUBSTANCES, BLACK SALT, MILK SOLIDS, "
+        "NATURAL FLAVOURS AND NATURAL FLAVOURING SUBSTANCES, SUGAR, TOMATO POWDER, "
+        "HYDROLYZED VEGETABLE PROTEIN, GARLIC POWDER AND FLAVOUR ENHANCER (INS 508)) "
+        "AND IODIZED SALT. *USED AS FLAVOURING AGENTS. CONTAINS SOY, MILK WHEAT"
+    )
+    allergens = extract_allergen_declarations(raw)
+    normalized = normalize_ingredients(raw)
+
+    assert "potato" in normalized
+    assert "iodized salt" in normalized
+    assert "red chilli powder" in normalized
+    assert "spices and condiments" in normalized
+    assert "milk wheat" not in normalized
+    assert all("contains" not in ing for ing in normalized)
+    assert all("%" not in ing for ing in normalized)
+    assert any("soy" in a for a in allergens)
+    assert any("milk" in a for a in allergens)
+
+
+def test_masala_chips_diabetes_profile_scores_fairly_not_1() -> None:
+    ings = [
+        "potato",
+        "refined palmolein",
+        "iodized salt",
+        "maltodextrin",
+        "refined wheat flour",
+        "nature identical flavouring substances",
+        "black salt",
+        "natural flavours and natural flavouring substances",
+        "sugar",
+        "hydrolyzed vegetable protein",
+    ]
+    classifications = [
+        {"ingredient": "potato", "category": "neutral"},
+        {"ingredient": "refined palmolein", "category": "moderate"},
+        {"ingredient": "iodized salt", "category": "mild"},
+        {"ingredient": "maltodextrin", "category": "mild"},
+        {"ingredient": "refined wheat flour", "category": "moderate"},
+        {"ingredient": "nature identical flavouring substances", "category": "mild"},
+        {"ingredient": "black salt", "category": "mild"},
+        {"ingredient": "natural flavours and natural flavouring substances", "category": "mild"},
+        {"ingredient": "sugar", "category": "moderate"},
+        {"ingredient": "hydrolyzed vegetable protein", "category": "mild"},
+        {"ingredient": "milk wheat", "category": "moderate"},  # Footer bogus token -> skipped
+    ]
+    # No profile: 100 - 30 (3 moderate) - 16 (mild cap) = 54 Medium
+    healthy = calculate_deterministic_score(
+        ingredients=ings,
+        ingredient_classifications=classifications,
+        allergen_declarations=["soy", "milk wheat"],
+    )
+    assert healthy["health_score"] == 54
+    assert healthy["risk_level"] == "Medium"
+
+    # Diabetic + low sugar + consume more dal: 54 - 20 (1x condition) - 15 (1x diet; lacks dal dropped) = 19 High
+    diabetic = calculate_deterministic_score(
+        ingredients=ings,
+        ingredient_classifications=classifications,
+        profile_conflicts={
+            "allergy_matches": [],
+            "condition_conflicts": [
+                "High glycemic impact from potatoes and refined flour for diabetes",
+                "Added sugars and refined carbs not suitable for a diabetic condition",
+            ],
+            "diet_violations": [
+                "Contains added sugar violating your low sugar diet",
+                "Lacks pulses or lentils to support your goal of consuming more dals",
+            ],
+            "goal_supports": [],
+        },
+        health_profile={
+            "allergies": [],
+            "medical_conditions": ["Diabetes"],
+            "diet_recommendations": "low sugar diet, consume more dal",
+        },
+        allergen_declarations=["soy", "milk wheat"],
+    )
+    assert diabetic["health_score"] == 19
+    assert diabetic["risk_level"] == "High"
+
+
+def test_allergen_footer_still_triggers_high_risk_allergy_override() -> None:
+    result = calculate_deterministic_score(
+        ingredients=["potato", "refined palmolein"],
+        ingredient_classifications=[
+            {"ingredient": "potato", "category": "neutral"},
+            {"ingredient": "refined palmolein", "category": "moderate"},
+        ],
+        health_profile={"allergies": ["soy"]},
+        allergen_declarations=["soy", "milk wheat"],
+    )
+    # 100 - 10 (palmolein) - 30 (soy from CONTAINS footer) = 60, forced High risk
+    assert result["health_score"] == 60
+    assert result["risk_level"] == "High"
+    assert result["score_breakdown"]["allergy_risk_override"] is True
+
+
+def test_category_caps_mild_and_moderate_while_harmful_uncapped() -> None:
+    mild_items = [{"ingredient": f"m{i}", "category": "mild"} for i in range(8)]
+    r_mild = calculate_deterministic_score([f"m{i}" for i in range(8)], mild_items)
+    # 8 * -4 = -32, capped at -16 -> 84 Low
+    assert r_mild["health_score"] == 84
+
+    mod_items = [{"ingredient": f"o{i}", "category": "moderate"} for i in range(7)]
+    r_mod = calculate_deterministic_score([f"o{i}" for i in range(7)], mod_items)
+    # 7 * -10 = -70, capped at -40 -> 60 Medium
+    assert r_mod["health_score"] == 60
