@@ -31,18 +31,22 @@ def get_agents(settings: Settings) -> tuple[Agent, Agent]:
         if not model_name.startswith("groq/"):
             model_name = f"groq/{model_name}"
 
+    is_groq = model_name.startswith("groq/")
+
     analyzer_llm = LLM(
         model=model_name,
         api_key=clean_key,
         temperature=0.1,
-        max_tokens=2048,
+        max_tokens=900 if is_groq else 2048,
+        timeout=12,
     )
 
     formatter_llm = LLM(
         model=model_name,
         api_key=clean_key,
         temperature=0.1,
-        max_tokens=8192,
+        max_tokens=900 if is_groq else 4096,
+        timeout=12,
     )
 
     analyzer = Agent(

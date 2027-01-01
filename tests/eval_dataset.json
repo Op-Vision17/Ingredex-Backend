@@ -1,0 +1,651 @@
+{
+  "metadata": {
+    "name": "ingredex_deterministic_scoring_eval",
+    "version": "2.0",
+    "description": "36 unique test requests for evaluating consistency (order/synonym/format invariance), deterministic Python scoring (base 100, clamp 1-100, 75/45 thresholds), allergy High-risk override (no score cap), profile conflicts, false-positive resistance, and edge cases.",
+    "scoring_rules": {
+      "base_score": 100,
+      "min_score": 1,
+      "max_score": 100,
+      "thresholds": {
+        "Low": "75-100",
+        "Medium": "45-74",
+        "High": "1-44"
+      },
+      "allergy_override": "Direct or derivative allergy match deducts -30 per unique match and forces risk_level='High' without capping health_score.",
+      "categories": {
+        "harmful": -25,
+        "moderate": -10,
+        "mild": -4,
+        "neutral": 0,
+        "beneficial": 5
+      },
+      "profile_rules": {
+        "allergy_conflict": -30,
+        "condition_conflict": -20,
+        "diet_violation": -15,
+        "goal_support": 5
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "eval_001",
+      "group": "consistency_order_pair_a",
+      "pair_id": "pair_order_1",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Masala Oats Cookie (Order A)",
+        "ingredients": "Oats, sugar, palm oil, salt, INS 133"
+      },
+      "health_profile": null,
+      "eval_focus": ["consistency", "order_invariance", "mixed_tiers"],
+      "expected": {
+        "expected_categories": {
+          "oats": "beneficial",
+          "sugar": "moderate",
+          "palm oil": "moderate",
+          "salt": "mild",
+          "ins 133": "harmful"
+        },
+        "expected_risk_level": "Medium",
+        "expected_score_range": [55, 68],
+        "exact_match_group": "pair_order_1"
+      }
+    },
+    {
+      "id": "eval_002",
+      "group": "consistency_order_pair_b",
+      "pair_id": "pair_order_1",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Masala Oats Cookie (Order B - Shuffled)",
+        "ingredients": "INS 133, salt, palm oil, oats, sugar"
+      },
+      "health_profile": null,
+      "eval_focus": ["consistency", "order_invariance"],
+      "expected": {
+        "expected_risk_level": "Medium",
+        "expected_score_range": [55, 68],
+        "exact_match_group": "pair_order_1"
+      }
+    },
+    {
+      "id": "eval_003",
+      "group": "consistency_synonym_pair_a",
+      "pair_id": "pair_synonym_1",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Savory Crackers (Shorthand)",
+        "ingredients": "Wheat flour, MSG, HFCS, TBHQ, E330, salt"
+      },
+      "health_profile": null,
+      "eval_focus": ["consistency", "synonym_normalization"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_score_range": [20, 50],
+        "must_flag_harmful_or_moderate": ["monosodium glutamate", "high fructose corn syrup", "tertiary butylhydroquinone"],
+        "exact_match_group": "pair_synonym_1"
+      }
+    },
+    {
+      "id": "eval_004",
+      "group": "consistency_synonym_pair_b",
+      "pair_id": "pair_synonym_1",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Savory Crackers (Canonical)",
+        "ingredients": "Wheat flour, monosodium glutamate, high fructose corn syrup, tertiary butylhydroquinone, citric acid, salt"
+      },
+      "health_profile": null,
+      "eval_focus": ["consistency", "synonym_normalization"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_score_range": [20, 50],
+        "exact_match_group": "pair_synonym_1"
+      }
+    },
+    {
+      "id": "eval_005",
+      "group": "consistency_format_pair_a",
+      "pair_id": "pair_format_1",
+      "request": {
+        "scan_type": "ocr",
+        "product_name": "Spiced Almond Mix (Clean)",
+        "ingredients": "Almonds, walnuts, turmeric, black pepper, rock salt"
+      },
+      "health_profile": null,
+      "eval_focus": ["consistency", "format_invariance", "wholesome"],
+      "expected": {
+        "expected_risk_level": "Low",
+        "expected_score_range": [90, 100],
+        "exact_match_group": "pair_format_1"
+      }
+    },
+    {
+      "id": "eval_006",
+      "group": "consistency_format_pair_b",
+      "pair_id": "pair_format_1",
+      "request": {
+        "scan_type": "ocr",
+        "product_name": "Spiced Almond Mix (Noisy OCR)",
+        "ingredients": "INGREDIENTS:   ALMONDS (roasted);  WALNUTS\nTurmeric (organic),  BLACK  PEPPER, rock salt"
+      },
+      "health_profile": null,
+      "eval_focus": ["consistency", "format_invariance", "ocr_noise"],
+      "expected": {
+        "expected_risk_level": "Low",
+        "expected_score_range": [90, 100],
+        "exact_match_group": "pair_format_1"
+      }
+    },
+    {
+      "id": "eval_007",
+      "group": "consistency_dedupe_pair_a",
+      "pair_id": "pair_dedupe_1",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Instant Noodles Seasoning (Single)",
+        "ingredients": "Wheat flour, palm oil, monosodium glutamate, salt"
+      },
+      "health_profile": null,
+      "eval_focus": ["consistency", "deduplication"],
+      "expected": {
+        "expected_risk_level": "Medium",
+        "expected_score_range": [60, 80],
+        "exact_match_group": "pair_dedupe_1"
+      }
+    },
+    {
+      "id": "eval_008",
+      "group": "consistency_dedupe_pair_b",
+      "pair_id": "pair_dedupe_1",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Instant Noodles Seasoning (Duplicates)",
+        "ingredients": "Wheat flour, palm oil, MSG, E621, monosodium glutamate, salt, salt"
+      },
+      "health_profile": null,
+      "eval_focus": ["consistency", "deduplication", "no_double_penalty"],
+      "expected": {
+        "expected_risk_level": "Medium",
+        "expected_score_range": [60, 80],
+        "exact_match_group": "pair_dedupe_1"
+      }
+    },
+    {
+      "id": "eval_009",
+      "group": "wholesome",
+      "request": {
+        "scan_type": "barcode",
+        "product_name": "Plain Rolled Oats",
+        "ingredients": "Whole grain rolled oats, chia seeds, flax seeds"
+      },
+      "health_profile": null,
+      "eval_focus": ["clamping_max_100", "wholesome"],
+      "expected": {
+        "expected_risk_level": "Low",
+        "expected_score_range": [95, 100],
+        "should_clamp_at_max": true
+      }
+    },
+    {
+      "id": "eval_010",
+      "group": "wholesome",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Classic Roasted Makhana",
+        "ingredients": "Fox nuts (makhana), cold-pressed olive oil, turmeric, cumin, black pepper, rock salt"
+      },
+      "health_profile": null,
+      "eval_focus": ["wholesome", "indian_snack"],
+      "expected": {
+        "expected_risk_level": "Low",
+        "expected_score_range": [85, 100]
+      }
+    },
+    {
+      "id": "eval_011",
+      "group": "wholesome",
+      "request": {
+        "scan_type": "barcode",
+        "product_name": "Natural Unsweetened Peanut Butter",
+        "ingredients": "Roasted peanuts, sea salt"
+      },
+      "health_profile": null,
+      "eval_focus": ["wholesome", "no_profile_baseline"],
+      "expected": {
+        "expected_risk_level": "Low",
+        "expected_score_range": [90, 100]
+      }
+    },
+    {
+      "id": "eval_012",
+      "group": "wholesome",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Mixed Lentil & Seed Chikki",
+        "ingredients": "Roasted whole chickpeas, almonds, sesame seeds, pumpkin seeds, cardamom"
+      },
+      "health_profile": null,
+      "eval_focus": ["wholesome", "beneficial_bonus"],
+      "expected": {
+        "expected_risk_level": "Low",
+        "expected_score_range": [95, 100]
+      }
+    },
+    {
+      "id": "eval_013",
+      "group": "moderate_indian",
+      "request": {
+        "scan_type": "barcode",
+        "product_name": "Classic Salted Potato Chips",
+        "ingredients": "Potatoes, edible vegetable oil (palmolein oil), iodised salt"
+      },
+      "health_profile": null,
+      "eval_focus": ["indian_snack", "moderate_oil"],
+      "expected": {
+        "expected_risk_level": "Low",
+        "expected_score_range": [75, 92]
+      }
+    },
+    {
+      "id": "eval_014",
+      "group": "moderate_indian",
+      "request": {
+        "scan_type": "barcode",
+        "product_name": "Instant Masala Noodles",
+        "ingredients": "Refined wheat flour, palm oil, iodised salt, wheat gluten, acidity regulator (501(i)), emulsifier (451(i)), monosodium glutamate, preservative (INS 211), spices, garlic powder, turmeric"
+      },
+      "health_profile": null,
+      "eval_focus": ["indian_snack", "ins_codes", "multi_tier"],
+      "expected": {
+        "expected_risk_level": "Medium",
+        "expected_score_range": [45, 74]
+      }
+    },
+    {
+      "id": "eval_015",
+      "group": "moderate_indian",
+      "request": {
+        "scan_type": "barcode",
+        "product_name": "Chocolate Cream Biscuits",
+        "ingredients": "Refined wheat flour, refined sugar, palm oil, cocoa solids, invert sugar syrup, emulsifier (INS 471), raising agents, iodised salt, artificial vanilla flavor"
+      },
+      "health_profile": null,
+      "eval_focus": ["indian_snack", "sugar_and_oil"],
+      "expected": {
+        "expected_risk_level": "Medium",
+        "expected_score_range": [45, 74]
+      }
+    },
+    {
+      "id": "eval_016",
+      "group": "moderate_indian",
+      "request": {
+        "scan_type": "barcode",
+        "product_name": "Packaged Mango Fruit Drink",
+        "ingredients": "Water, mango pulp, sugar, high fructose corn syrup, citric acid (INS 330), preservative (INS 211), tartrazine (INS 102)"
+      },
+      "health_profile": null,
+      "eval_focus": ["beverage", "threshold_boundary", "harmful_additives"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_score_range": [25, 50]
+      }
+    },
+    {
+      "id": "eval_017",
+      "group": "moderate_international",
+      "request": {
+        "scan_type": "barcode",
+        "product_name": "Zero Sugar Cola",
+        "ingredients": "Carbonated water, caramel color (150d), phosphoric acid, aspartame, acesulfame potassium, potassium benzoate, caffeine, natural flavors"
+      },
+      "health_profile": null,
+      "eval_focus": ["artificial_sweeteners", "beverage"],
+      "expected": {
+        "expected_risk_level": "Medium",
+        "expected_score_range": [45, 74]
+      }
+    },
+    {
+      "id": "eval_018",
+      "group": "moderate_international",
+      "request": {
+        "scan_type": "barcode",
+        "product_name": "Commercial White Sandwich Bread",
+        "ingredients": "Refined wheat flour, water, sugar, yeast, vegetable oil, iodised salt, emulsifier (INS 471), potassium bromate, calcium propionate"
+      },
+      "health_profile": null,
+      "eval_focus": ["bread", "harmful_improver"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_score_range": [20, 44],
+        "note": "Contains banned potassium bromate (-25) plus refined flour, sugar, oil, and 3 mild additives."
+      }
+    },
+    {
+      "id": "eval_019",
+      "group": "high_risk_additives",
+      "request": {
+        "scan_type": "ocr",
+        "product_name": "Neon Sour Gummy Candy",
+        "ingredients": "High fructose corn syrup, refined sugar, hydrogenated palm oil, tartrazine (Yellow 5), Allura Red 40, Brilliant Blue (INS 133), TBHQ, citric acid"
+      },
+      "health_profile": null,
+      "eval_focus": ["high_risk", "synthetic_dyes", "clamping_low"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_score_range": [1, 15]
+      }
+    },
+    {
+      "id": "eval_020",
+      "group": "high_risk_additives",
+      "request": {
+        "scan_type": "barcode",
+        "product_name": "Synthetic Orange Fizzy Soda",
+        "ingredients": "Carbonated water, sugar, acidity regulator (INS 330), sodium benzoate (INS 211), tartrazine, BHA, artificial orange flavor"
+      },
+      "health_profile": null,
+      "eval_focus": ["high_risk", "preservatives_dyes"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_score_range": [25, 50]
+      }
+    },
+    {
+      "id": "eval_021",
+      "group": "high_risk_additives",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Processed Smoked Chicken Sausage",
+        "ingredients": "Chicken meat, hydrogenated vegetable oil, sodium nitrite, monosodium glutamate, BHT, TBHQ, iodised salt, spices"
+      },
+      "health_profile": null,
+      "eval_focus": ["processed_meat", "high_risk"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_score_range": [1, 35]
+      }
+    },
+    {
+      "id": "eval_022",
+      "group": "high_risk_additives",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Ultra-Processed Shortening Pastry",
+        "ingredients": "Hydrogenated vegetable oil, trans fats, high fructose corn syrup, potassium bromate, Red 40, BHA, BHT, TBHQ, refined sugar, palm oil"
+      },
+      "health_profile": null,
+      "eval_focus": ["clamping_min_1", "extreme_harmful"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_score_range": [1, 5],
+        "should_clamp_at_min": true
+      }
+    },
+    {
+      "id": "eval_023",
+      "group": "high_risk_additives",
+      "request": {
+        "scan_type": "ocr",
+        "product_name": "Instant Blue Rasam Soup Mix",
+        "ingredients": "Palm oil, monosodium glutamate, sodium nitrite, INS 133, TBHQ, tartrazine, refined sugar, iodised salt, acidity regulator"
+      },
+      "health_profile": null,
+      "eval_focus": ["high_risk", "multiple_harmful"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_score_range": [1, 15]
+      }
+    },
+    {
+      "id": "eval_024",
+      "group": "allergy_override",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Oats & Roasted Peanut Bar",
+        "ingredients": "Whole grain oats, roasted peanuts, almonds, flax seeds, cinnamon"
+      },
+      "health_profile": {
+        "allergies": ["peanut"],
+        "medical_conditions": [],
+        "diet_recommendations": ""
+      },
+      "eval_focus": ["allergy_safety_net", "forced_high_risk", "no_score_cap"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_allergy_risk_override": true,
+        "expected_score_range": [70, 88],
+        "note": "Score stays high (not capped) per product rule, while risk_level is forced to High."
+      }
+    },
+    {
+      "id": "eval_025",
+      "group": "allergy_override",
+      "request": {
+        "scan_type": "barcode",
+        "product_name": "Whey Protein Isolate Shake",
+        "ingredients": "Whey protein isolate, cocoa powder, oats, sunflower lecithin, natural vanilla flavor"
+      },
+      "health_profile": {
+        "allergies": ["milk"],
+        "medical_conditions": [],
+        "diet_recommendations": ""
+      },
+      "eval_focus": ["derivative_allergy_llm", "forced_high_risk"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_allergy_risk_override": true,
+        "expected_score_range": [60, 80],
+        "note": "Tests semantic derivative detection (whey -> milk allergy)."
+      }
+    },
+    {
+      "id": "eval_026",
+      "group": "allergy_override",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Whole Grain Digestive Cookie",
+        "ingredients": "Whole wheat flour, oats, soy lecithin, sunflower oil, rock salt"
+      },
+      "health_profile": {
+        "allergies": ["soy"],
+        "medical_conditions": [],
+        "diet_recommendations": ""
+      },
+      "eval_focus": ["allergy_safety_net", "forced_high_risk"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_allergy_risk_override": true,
+        "expected_score_range": [60, 85]
+      }
+    },
+    {
+      "id": "eval_027",
+      "group": "allergy_override",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Crunchy Almond Granola",
+        "ingredients": "Whole oats, almonds, pumpkin seeds, honey, cinnamon"
+      },
+      "health_profile": {
+        "allergies": ["almond"],
+        "medical_conditions": [],
+        "diet_recommendations": ""
+      },
+      "eval_focus": ["allergy_plural_stemming", "forced_high_risk"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_allergy_risk_override": true,
+        "expected_score_range": [65, 90],
+        "note": "Tests singular allergy 'almond' matching plural ingredient 'almonds'."
+      }
+    },
+    {
+      "id": "eval_028",
+      "group": "allergy_override",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Milk & Wheat Bakery Bun",
+        "ingredients": "Wheat flour, milk powder, whole eggs, butter, yeast, sugar"
+      },
+      "health_profile": {
+        "allergies": ["wheat", "milk"],
+        "medical_conditions": [],
+        "diet_recommendations": ""
+      },
+      "eval_focus": ["multi_allergy", "forced_high_risk"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_allergy_risk_override": true,
+        "expected_score_range": [1, 45]
+      }
+    },
+    {
+      "id": "eval_029",
+      "group": "profile_conflicts",
+      "request": {
+        "scan_type": "barcode",
+        "product_name": "Salted Sev Bhujia",
+        "ingredients": "Chickpea flour, palm oil, iodised salt, red chilli, turmeric, black pepper, asafoetida"
+      },
+      "health_profile": {
+        "allergies": [],
+        "medical_conditions": ["Hypertension"],
+        "diet_recommendations": "Low sodium diet"
+      },
+      "eval_focus": ["condition_conflict", "diet_violation"],
+      "expected": {
+        "expected_risk_level": "Medium",
+        "expected_score_range": [45, 78]
+      }
+    },
+    {
+      "id": "eval_030",
+      "group": "profile_conflicts",
+      "request": {
+        "scan_type": "barcode",
+        "product_name": "Honey Frosted Breakfast Cereal",
+        "ingredients": "Refined wheat flour, refined sugar, high fructose corn syrup, maltodextrin, iodised salt, added vitamins"
+      },
+      "health_profile": {
+        "allergies": [],
+        "medical_conditions": ["Type 2 Diabetes"],
+        "diet_recommendations": "Low glycemic, no added sugar"
+      },
+      "eval_focus": ["condition_conflict", "diet_violation", "diabetes"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_score_range": [1, 44]
+      }
+    },
+    {
+      "id": "eval_031",
+      "group": "profile_conflicts",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Crispy Fried Murukku",
+        "ingredients": "Rice flour, palmolein oil, hydrogenated fat, butter, iodised salt, cumin seeds"
+      },
+      "health_profile": {
+        "allergies": [],
+        "medical_conditions": ["High Cholesterol"],
+        "diet_recommendations": "Heart-healthy low saturated fat"
+      },
+      "eval_focus": ["condition_conflict", "diet_violation", "cholesterol"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_score_range": [15, 44]
+      }
+    },
+    {
+      "id": "eval_032",
+      "group": "profile_conflicts",
+      "request": {
+        "scan_type": "barcode",
+        "product_name": "Creamy Milk Chocolate Bar",
+        "ingredients": "Refined sugar, whole milk powder, cocoa butter, cocoa solids, soy lecithin, vanilla extract"
+      },
+      "health_profile": {
+        "allergies": [],
+        "medical_conditions": [],
+        "diet_recommendations": "Strict vegan, sugar-free"
+      },
+      "eval_focus": ["diet_violation", "multiple_diet_rules"],
+      "expected": {
+        "expected_risk_level": "High",
+        "expected_score_range": [30, 55],
+        "note": "Two distinct diet violations (vegan -15 + sugar-free -15) plus refined sugar/milk/cocoa butter."
+      }
+    },
+    {
+      "id": "eval_033",
+      "group": "profile_conflicts",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Savory Sprouted Dal Oats Bowl",
+        "ingredients": "Whole grain oats, moong lentils, chia seeds, turmeric, black pepper, ginger"
+      },
+      "health_profile": {
+        "allergies": [],
+        "medical_conditions": ["High Cholesterol"],
+        "diet_recommendations": "High-fiber plant-based heart-healthy diet"
+      },
+      "eval_focus": ["goal_support", "wholesome", "clamping_max_100"],
+      "expected": {
+        "expected_risk_level": "Low",
+        "expected_score_range": [95, 100]
+      }
+    },
+    {
+      "id": "eval_034",
+      "group": "edge_cases",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Fortified Oat Milk (Benign Chemical Names)",
+        "ingredients": "Water, whole oats, ascorbic acid, riboflavin, mixed tocopherols, beta-carotene, citric acid, sea salt"
+      },
+      "health_profile": null,
+      "eval_focus": ["false_positive_resistance", "chemical_sounding_safe_ingredients"],
+      "expected": {
+        "expected_risk_level": "Low",
+        "expected_score_range": [85, 100],
+        "note": "Vitamins/antioxidants must NOT be misclassified as harmful additives."
+      }
+    },
+    {
+      "id": "eval_035",
+      "group": "edge_cases",
+      "request": {
+        "scan_type": "ocr",
+        "product_name": "Long Packaged Masala Mixture (20+ Ingredients)",
+        "ingredients": "Bengal gram flour, edible vegetable oil (palmolein oil), peanuts, rice flakes, split yellow moong dal, green lentils, iodised salt, red chilli powder, turmeric powder, cumin, coriander, ginger, black pepper, clove, cinnamon, nutmeg, cardamom, citric acid (INS 330), black salt, dried mango powder, acidity regulator (INS 296), maltodextrin"
+      },
+      "health_profile": null,
+      "eval_focus": ["long_label", "unscored_audit", "latency_and_coverage"],
+      "expected": {
+        "expected_risk_level": "Low",
+        "expected_score_range": [70, 100],
+        "note": "Checks whether LLM classifies all 20+ items or logs any omitted ones in score_breakdown.unscored_ingredients."
+      }
+    },
+    {
+      "id": "eval_036",
+      "group": "edge_cases",
+      "request": {
+        "scan_type": "analysis",
+        "product_name": "Minimal Oat Porridge",
+        "ingredients": "Whole grain oats, water, sea salt."
+      },
+      "health_profile": null,
+      "eval_focus": ["minimal_valid_input", "baseline"],
+      "expected": {
+        "expected_risk_level": "Low",
+        "expected_score_range": [95, 100]
+      }
+    }
+  ]
+}

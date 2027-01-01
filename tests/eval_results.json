@@ -1,0 +1,3647 @@
+[
+  {
+    "id": "eval_001",
+    "group": "consistency_order_pair_a",
+    "pair_id": "pair_order_1",
+    "product_name": "Masala Oats Cookie (Order A)",
+    "ingredients_raw": "Oats, sugar, palm oil, salt, INS 133",
+    "ingredients_normalized": [
+      "oats",
+      "sugar",
+      "palm oil",
+      "salt",
+      "ins 133"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:2cb23db7d8dcd3e4d497fe53aa84e9a4:default",
+    "elapsed_sec": 6.11,
+    "schema_valid": true,
+    "health_score": 56,
+    "risk_level": "Medium",
+    "summary": "While these cookies contain wholesome oats, they also feature added sugars, palm oil, and artificial coloring that make them less than ideal for everyday eating. Try to enjoy them only on rare occasions in small portions to keep your routine balanced.",
+    "user_insights": [
+      {
+        "impact": "Neutral",
+        "title": "🟡 Only Good for Occasional Eating",
+        "description": "This product has a few ingredients to watch, so enjoy it occasionally rather than every day."
+      },
+      {
+        "impact": "Negative",
+        "title": "Contains Artificial Coloring",
+        "description": "Your snack includes an artificial dye (INS 133) which provides no nutritional benefit and is better left out of your daily diet."
+      },
+      {
+        "impact": "Positive",
+        "title": "Good Whole Grain Base",
+        "description": "The presence of oats gives you a great source of natural fiber to support your daily energy."
+      }
+    ],
+    "sources_used": [
+      "fssai.gov.in",
+      "who.int",
+      "fda.gov"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "oats",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Oats are a wholesome whole grain packed with fiber that supports your heart and digestion."
+        },
+        {
+          "ingredient": "sugar",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Refined sugar adds empty calories and can spike your blood sugar levels when eaten often."
+        },
+        {
+          "ingredient": "palm oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Palm oil is high in saturated fats, which you should limit for better heart health."
+        },
+        {
+          "ingredient": "salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Added salt provides flavor but should be kept in check to maintain healthy blood pressure."
+        },
+        {
+          "ingredient": "ins 133",
+          "category": "harmful",
+          "points": -25,
+          "reason": "INS 133 is an artificial synthetic color that offers no nutritional value and carries potential health concerns."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 56,
+      "final_score": 56,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        55,
+        68
+      ],
+      "risk_match": true,
+      "expected_risk": "Medium",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_002",
+    "group": "consistency_order_pair_b",
+    "pair_id": "pair_order_1",
+    "product_name": "Masala Oats Cookie (Order B - Shuffled)",
+    "ingredients_raw": "INS 133, salt, palm oil, oats, sugar",
+    "ingredients_normalized": [
+      "ins 133",
+      "salt",
+      "palm oil",
+      "oats",
+      "sugar"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:2cb23db7d8dcd3e4d497fe53aa84e9a4:default",
+    "elapsed_sec": 4.274,
+    "schema_valid": true,
+    "health_score": 56,
+    "risk_level": "Medium",
+    "summary": "While these cookies contain wholesome oats, they also feature artificial color and refined fats that are less than ideal for your body. Enjoy them only as an occasional treat rather than an everyday snack.",
+    "user_insights": [
+      {
+        "impact": "Neutral",
+        "title": "🟡 Only Good for Occasional Eating",
+        "description": "This product has a few ingredients to watch, so enjoy it occasionally rather than every day."
+      },
+      {
+        "impact": "Negative",
+        "title": "Artificial Additive Alert",
+        "description": "Your snack contains an artificial food dye (INS 133) which is best avoided for your long-term wellness."
+      },
+      {
+        "impact": "Positive",
+        "title": "Whole Grain Goodness",
+        "description": "You get a helpful boost of fiber thanks to the oats included in this recipe."
+      }
+    ],
+    "sources_used": [
+      "healthline.com",
+      "pubmed.ncbi.nlm.nih.gov",
+      "fssai.gov.in"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "ins 133",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This artificial food dye is a synthetic chemical additive linked to potential health concerns."
+        },
+        {
+          "ingredient": "salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Added sodium used for seasoning and flavor enhancement."
+        },
+        {
+          "ingredient": "palm oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "A heavily processed oil high in saturated fats that can impact heart health."
+        },
+        {
+          "ingredient": "oats",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "A wholesome whole food loaded with fiber to support your heart and digestion."
+        },
+        {
+          "ingredient": "sugar",
+          "category": "moderate",
+          "points": -10,
+          "reason": "A refined sweetener that adds empty calories and can spike your blood sugar."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 56,
+      "final_score": 56,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        55,
+        68
+      ],
+      "risk_match": true,
+      "expected_risk": "Medium",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_003",
+    "group": "consistency_synonym_pair_a",
+    "pair_id": "pair_synonym_1",
+    "product_name": "Savory Crackers (Shorthand)",
+    "ingredients_raw": "Wheat flour, MSG, HFCS, TBHQ, E330, salt",
+    "ingredients_normalized": [
+      "wheat flour",
+      "monosodium glutamate",
+      "high fructose corn syrup",
+      "tertiary butylhydroquinone",
+      "citric acid",
+      "salt"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:4355fbb21a91df157f5b9a4634c77c1b:default",
+    "elapsed_sec": 5.275,
+    "schema_valid": true,
+    "health_score": 22,
+    "risk_level": "High",
+    "summary": "These savory crackers contain heavily processed ingredients and chemical preservatives that make them a less-than-ideal choice for your daily routine. Try swapping them for wholesome, whole-grain snacks to better support your health.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "Regular consumption of this product poses significant health risks for you and is best avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Processed Additives and Sugars",
+        "description": "Your snack contains chemical preservatives and heavily refined sweeteners that do not support your well-being."
+      }
+    ],
+    "sources_used": [
+      "applications.emro.who.int",
+      "fssai.gov.in",
+      "ingredex"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "wheat flour",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This is a refined grain that lacks the fiber and nutrients found in whole grains."
+        },
+        {
+          "ingredient": "monosodium glutamate",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This flavor enhancer is processed and may cause sensitivity or headaches in some people."
+        },
+        {
+          "ingredient": "high fructose corn syrup",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This heavily processed sweetener is linked to metabolic health issues when consumed in excess."
+        },
+        {
+          "ingredient": "tertiary butylhydroquinone",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This chemical preservative is added to prevent spoilage but is considered a harmful additive."
+        },
+        {
+          "ingredient": "citric acid",
+          "category": "mild",
+          "points": -4,
+          "reason": "This is a common, safe ingredient used to add a tart flavor and preserve freshness."
+        },
+        {
+          "ingredient": "salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "This is a standard seasoning that should be enjoyed in moderation to support heart health."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 22,
+      "final_score": 22,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        20,
+        50
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_004",
+    "group": "consistency_synonym_pair_b",
+    "pair_id": "pair_synonym_1",
+    "product_name": "Savory Crackers (Canonical)",
+    "ingredients_raw": "Wheat flour, monosodium glutamate, high fructose corn syrup, tertiary butylhydroquinone, citric acid, salt",
+    "ingredients_normalized": [
+      "wheat flour",
+      "monosodium glutamate",
+      "high fructose corn syrup",
+      "tertiary butylhydroquinone",
+      "citric acid",
+      "salt"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:4355fbb21a91df157f5b9a4634c77c1b:default",
+    "elapsed_sec": 5.436,
+    "schema_valid": true,
+    "health_score": 22,
+    "risk_level": "High",
+    "summary": "This snack contains heavily refined ingredients and synthetic preservatives that are best avoided for your long-term wellness. Try swapping it out for a wholesome, whole-grain alternative to better support your daily nutrition.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "Regular consumption of this product poses significant health risks for you and is best avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Contains Synthetic Additives and Refined Ingredients",
+        "description": "Your snack includes artificial preservatives and refined sweeteners that offer little nutritional value and can be harsh on your body over time."
+      }
+    ],
+    "sources_used": [
+      "applications.emro.who.int",
+      "ingredex"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "wheat flour",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This is a heavily refined grain that lacks the fiber and nutrients found in whole grains."
+        },
+        {
+          "ingredient": "monosodium glutamate",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This flavor enhancer is processed and may cause sensitivity or discomfort in some people when consumed in large amounts."
+        },
+        {
+          "ingredient": "high fructose corn syrup",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This heavily processed sweetener is linked to metabolic health concerns when eaten frequently."
+        },
+        {
+          "ingredient": "tertiary butylhydroquinone",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This synthetic chemical preservative is used to extend shelf life but is considered harmful to consume regularly."
+        },
+        {
+          "ingredient": "citric acid",
+          "category": "mild",
+          "points": -4,
+          "reason": "This is a common, generally safe additive used to add a tart flavor and preserve freshness."
+        },
+        {
+          "ingredient": "salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "This is a common seasoning used for flavor, though you should keep your overall daily intake in check."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 22,
+      "final_score": 22,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        20,
+        50
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_005",
+    "group": "consistency_format_pair_a",
+    "pair_id": "pair_format_1",
+    "product_name": "Spiced Almond Mix (Clean)",
+    "ingredients_raw": "Almonds, walnuts, turmeric, black pepper, rock salt",
+    "ingredients_normalized": [
+      "almonds",
+      "walnuts",
+      "turmeric",
+      "black pepper",
+      "rock salt"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:f3c360144d37ce1488dd74d596f01303:default",
+    "elapsed_sec": 3.632,
+    "schema_valid": true,
+    "health_score": 100,
+    "risk_level": "Low",
+    "summary": "Your spiced almond mix is a very clean and nutritious snack loaded with healthy nuts and natural spices. Enjoy it as a great everyday energy boost to keep your body fueled.",
+    "user_insights": [
+      {
+        "impact": "Positive",
+        "title": "🟢 Great for Daily Snacking",
+        "description": "Based on its ingredients, this product fits well into regular everyday snacking for you."
+      },
+      {
+        "impact": "Positive",
+        "title": "Clean, Wholesome Ingredients",
+        "description": "Your snack is made entirely of real, recognizable foods with no harmful chemical additives or artificial preservatives."
+      }
+    ],
+    "sources_used": [
+      "healthline.com",
+      "ingredex"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "almonds",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Almonds are wholesome whole foods packed with healthy fats, protein, and fiber for your body."
+        },
+        {
+          "ingredient": "walnuts",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Walnuts are nutrient-dense whole nuts that provide essential omega-3 fatty acids to support your heart health."
+        },
+        {
+          "ingredient": "rock salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Rock salt is an added mineral seasoning used to enhance flavor."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 106,
+      "final_score": 100,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        90,
+        100
+      ],
+      "risk_match": true,
+      "expected_risk": "Low",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_006",
+    "group": "consistency_format_pair_b",
+    "pair_id": "pair_format_1",
+    "product_name": "Spiced Almond Mix (Noisy OCR)",
+    "ingredients_raw": "INGREDIENTS:   ALMONDS (roasted);  WALNUTS\nTurmeric (organic),  BLACK  PEPPER, rock salt",
+    "ingredients_normalized": [
+      "almonds",
+      "walnuts",
+      "turmeric",
+      "black pepper",
+      "rock salt"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:f3c360144d37ce1488dd74d596f01303:default",
+    "elapsed_sec": 3.724,
+    "schema_valid": true,
+    "health_score": 100,
+    "risk_level": "Low",
+    "summary": "This spiced almond mix is a wholesome and nutritious snack option loaded with beneficial nuts and natural spices. You can enjoy it as a healthy part of your daily routine.",
+    "user_insights": [
+      {
+        "impact": "Positive",
+        "title": "🟢 Great for Daily Snacking",
+        "description": "Based on its ingredients, this product fits well into regular everyday snacking for you."
+      },
+      {
+        "impact": "Positive",
+        "title": "Wholesome Nut Blend",
+        "description": "Your snack is made primarily of wholesome nuts that provide you with great natural nutrition and healthy fats."
+      }
+    ],
+    "sources_used": [
+      "healthline.com",
+      "ingredex"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "almonds",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Almonds are wholesome whole nuts packed with healthy fats and essential nutrients."
+        },
+        {
+          "ingredient": "walnuts",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Walnuts are nutrient-dense whole nuts rich in healthy omega-3 fatty acids."
+        },
+        {
+          "ingredient": "rock salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Rock salt is an added seasoning used to enhance flavor."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 106,
+      "final_score": 100,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        90,
+        100
+      ],
+      "risk_match": true,
+      "expected_risk": "Low",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_007",
+    "group": "consistency_dedupe_pair_a",
+    "pair_id": "pair_dedupe_1",
+    "product_name": "Instant Noodles Seasoning (Single)",
+    "ingredients_raw": "Wheat flour, palm oil, monosodium glutamate, salt",
+    "ingredients_normalized": [
+      "wheat flour",
+      "palm oil",
+      "monosodium glutamate",
+      "salt"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:d5baf511dc5931ad76fd8614ac2513ba:default",
+    "elapsed_sec": 22.412,
+    "schema_valid": true,
+    "health_score": 66,
+    "risk_level": "Medium",
+    "summary": "This seasoning pack is high in sodium and saturated fats due to the combination of salt, MSG, and palm oil. It is best enjoyed occasionally as a treat rather than a daily staple to support your long-term heart health.",
+    "user_insights": [
+      {
+        "impact": "Neutral",
+        "title": "🟡 Only Good for Occasional Eating",
+        "description": "This product has a few ingredients to watch, so enjoy it occasionally rather than every day."
+      },
+      {
+        "impact": "Negative",
+        "title": "High Sodium and Saturated Fat",
+        "description": "This product combines refined wheat, palm oil, and MSG, which together create a high sodium and saturated fat load that is not ideal for daily consumption."
+      },
+      {
+        "impact": "Neutral",
+        "title": "Occasional Treat",
+        "description": "While not harmful in small amounts, this seasoning pack is best enjoyed occasionally rather than as a regular part of your diet to maintain heart health."
+      }
+    ],
+    "sources_used": [
+      "pubmed.ncbi.nlm.nih.gov",
+      "fda.gov"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "wheat flour",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Refined wheat flour is a processed grain that lacks the fiber and nutrients found in whole grains."
+        },
+        {
+          "ingredient": "palm oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Palm oil is a highly refined vegetable oil high in saturated fats, which should be consumed in moderation."
+        },
+        {
+          "ingredient": "monosodium glutamate",
+          "category": "moderate",
+          "points": -10,
+          "reason": "MSG is a flavor enhancer that adds significant sodium content to the product."
+        },
+        {
+          "ingredient": "salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Salt is a common seasoning agent, though high intake is a concern for blood pressure."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 66,
+      "final_score": 66,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        60,
+        80
+      ],
+      "risk_match": true,
+      "expected_risk": "Medium",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_008",
+    "group": "consistency_dedupe_pair_b",
+    "pair_id": "pair_dedupe_1",
+    "product_name": "Instant Noodles Seasoning (Duplicates)",
+    "ingredients_raw": "Wheat flour, palm oil, MSG, E621, monosodium glutamate, salt, salt",
+    "ingredients_normalized": [
+      "wheat flour",
+      "palm oil",
+      "monosodium glutamate",
+      "salt"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:d5baf511dc5931ad76fd8614ac2513ba:default",
+    "elapsed_sec": 2.379,
+    "schema_valid": true,
+    "health_score": 66,
+    "risk_level": "Medium",
+    "summary": "This seasoning relies heavily on processed ingredients, refined flour, and added sodium that are best enjoyed only on occasion. For your everyday meals, try opting for fresh, whole-food seasonings to better support your long-term health.",
+    "user_insights": [
+      {
+        "impact": "Neutral",
+        "title": "🟡 Only Good for Occasional Eating",
+        "description": "This product has a few ingredients to watch, so enjoy it occasionally rather than every day."
+      },
+      {
+        "impact": "Negative",
+        "title": "Processed Ingredients and Fats",
+        "description": "Your seasoning contains refined flour and palm oil, which offer little nutritional value and can increase your saturated fat intake."
+      },
+      {
+        "impact": "Neutral",
+        "title": "Flavor Enhancers",
+        "description": "The presence of flavor enhancers and salt makes your food taste savory, but you should keep your portions moderate to manage your sodium levels."
+      }
+    ],
+    "sources_used": [
+      "pubmed.ncbi.nlm.nih.gov",
+      "fssai.gov.in",
+      "who.int"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "wheat flour",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This is a refined grain that has lost most of its natural fiber and nutrients during processing."
+        },
+        {
+          "ingredient": "palm oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This oil is high in saturated fats, which can impact your heart health if eaten in large amounts."
+        },
+        {
+          "ingredient": "monosodium glutamate",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This flavor enhancer is commonly used to boost savory taste, though it is best enjoyed in moderation."
+        },
+        {
+          "ingredient": "salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "This is a basic seasoning that adds flavor, but too much of it can raise your blood pressure."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 66,
+      "final_score": 66,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        60,
+        80
+      ],
+      "risk_match": true,
+      "expected_risk": "Medium",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_009",
+    "group": "wholesome",
+    "pair_id": null,
+    "product_name": "Plain Rolled Oats",
+    "ingredients_raw": "Whole grain rolled oats, chia seeds, flax seeds",
+    "ingredients_normalized": [
+      "whole grain rolled oats",
+      "chia seeds",
+      "flax seeds"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:f84feaf55c73c77cee9a04e9b38fa22e:default",
+    "elapsed_sec": 2.293,
+    "schema_valid": true,
+    "health_score": 100,
+    "risk_level": "Low",
+    "summary": "This product consists entirely of wholesome whole grains and seeds that provide great fiber and nutrition for your body. You can enjoy this as a healthy foundation for your daily meals.",
+    "user_insights": [
+      {
+        "impact": "Positive",
+        "title": "🟢 Great for Daily Snacking",
+        "description": "Based on its ingredients, this product fits well into regular everyday snacking for you."
+      },
+      {
+        "impact": "Positive",
+        "title": "Clean and Wholesome Ingredients",
+        "description": "Your food choice contains purely natural whole grains and seeds with no hidden additives or preservatives."
+      }
+    ],
+    "sources_used": [
+      "healthline.com",
+      "webmd.com",
+      "1mg.com",
+      "pubmed.ncbi.nlm.nih.gov"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "whole grain rolled oats",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Provides wholesome whole grains and fiber to support your heart and digestion."
+        },
+        {
+          "ingredient": "chia seeds",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Packed with healthy omega-3 fats, fiber, and plant-based protein."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 110,
+      "final_score": 100,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        95,
+        100
+      ],
+      "risk_match": true,
+      "expected_risk": "Low",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_010",
+    "group": "wholesome",
+    "pair_id": null,
+    "product_name": "Classic Roasted Makhana",
+    "ingredients_raw": "Fox nuts (makhana), cold-pressed olive oil, turmeric, cumin, black pepper, rock salt",
+    "ingredients_normalized": [
+      "fox nuts",
+      "cold-pressed olive oil",
+      "turmeric",
+      "cumin",
+      "black pepper",
+      "rock salt"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:14dbc48268cfd9fee4e233086e532348:default",
+    "elapsed_sec": 2.272,
+    "schema_valid": true,
+    "health_score": 91,
+    "risk_level": "Low",
+    "summary": "This snack is a wholesome and light choice made from simple, natural ingredients that you can enjoy safely every day. Feel free to snack on these mindfully as part of your balanced daily routine.",
+    "user_insights": [
+      {
+        "impact": "Positive",
+        "title": "🟢 Great for Daily Snacking",
+        "description": "Based on its ingredients, this product fits well into regular everyday snacking for you."
+      },
+      {
+        "impact": "Positive",
+        "title": "Clean and Simple Ingredients",
+        "description": "Your snack is made with wholesome, recognizable ingredients without any harmful artificial additives or preservatives."
+      }
+    ],
+    "sources_used": [
+      "pubmed.ncbi.nlm.nih.gov",
+      "healthline.com",
+      "webmd.com"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "fox nuts",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Fox nuts are wholesome whole foods that provide great crunch and plant-based nutrition for your snack time."
+        },
+        {
+          "ingredient": "cold-pressed olive oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Olive oil is a healthier fat choice, but oils are still refined fats that should be enjoyed in moderation."
+        },
+        {
+          "ingredient": "rock salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Rock salt is a simple seasoning added for flavor, but keeping an eye on your overall salt intake is always wise."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 91,
+      "final_score": 91,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        85,
+        100
+      ],
+      "risk_match": true,
+      "expected_risk": "Low",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_011",
+    "group": "wholesome",
+    "pair_id": null,
+    "product_name": "Natural Unsweetened Peanut Butter",
+    "ingredients_raw": "Roasted peanuts, sea salt",
+    "ingredients_normalized": [
+      "roasted peanuts",
+      "sea salt"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:ad524ff43c935c0ba1ec2da7e08f221c:default",
+    "elapsed_sec": 15.432,
+    "schema_valid": true,
+    "health_score": 100,
+    "risk_level": "Low",
+    "summary": "This is a simple, wholesome snack made from just peanuts and sea salt, offering good protein and healthy fats. It is a safe choice for most people, but you should watch your portion size to manage your sodium intake.",
+    "user_insights": [
+      {
+        "impact": "Positive",
+        "title": "🟢 Great for Daily Snacking",
+        "description": "Based on its ingredients, this product fits well into regular everyday snacking for you."
+      },
+      {
+        "impact": "Positive",
+        "title": "Simple and Clean Ingredients",
+        "description": "This product contains only two ingredients, making it a straightforward choice for those who prefer foods with minimal processing."
+      },
+      {
+        "impact": "Neutral",
+        "title": "Sodium Awareness",
+        "description": "While the salt is natural, it is still a source of sodium, so you should be mindful of your total daily salt intake if you have blood pressure concerns."
+      }
+    ],
+    "sources_used": [
+      "ewg.org"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "roasted peanuts",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Peanuts are a whole food source of healthy fats, protein, and fiber."
+        },
+        {
+          "ingredient": "sea salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Sea salt is a common seasoning that adds sodium to the product."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 101,
+      "final_score": 100,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        90,
+        100
+      ],
+      "risk_match": true,
+      "expected_risk": "Low",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_012",
+    "group": "wholesome",
+    "pair_id": null,
+    "product_name": "Mixed Lentil & Seed Chikki",
+    "ingredients_raw": "Roasted whole chickpeas, almonds, sesame seeds, pumpkin seeds, cardamom",
+    "ingredients_normalized": [
+      "roasted whole chickpeas",
+      "almonds",
+      "sesame seeds",
+      "pumpkin seeds",
+      "cardamom"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:f3fc9398749f640012ea9443afc181a1:default",
+    "elapsed_sec": 2.34,
+    "schema_valid": true,
+    "health_score": 100,
+    "risk_level": "Low",
+    "summary": "This snack is entirely built from wholesome whole foods that provide you with great plant protein and healthy fats. Enjoy it mindfully as a nutritious addition to your daily routine.",
+    "user_insights": [
+      {
+        "impact": "Positive",
+        "title": "🟢 Great for Daily Snacking",
+        "description": "Based on its ingredients, this product fits well into regular everyday snacking for you."
+      },
+      {
+        "impact": "Positive",
+        "title": "Whole Food Nutrition",
+        "description": "Your snack is made entirely from wholesome seeds, nuts, and legumes, giving you great natural nourishment."
+      }
+    ],
+    "sources_used": [
+      "healthline.com",
+      "webmd.com",
+      "fssai.gov.in"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "roasted whole chickpeas",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "They provide you with wholesome plant-based protein and fiber."
+        },
+        {
+          "ingredient": "almonds",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "They offer healthy fats and important nutrients to support your everyday well-being."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 110,
+      "final_score": 100,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        95,
+        100
+      ],
+      "risk_match": true,
+      "expected_risk": "Low",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_013",
+    "group": "moderate_indian",
+    "pair_id": null,
+    "product_name": "Classic Salted Potato Chips",
+    "ingredients_raw": "Potatoes, edible vegetable oil (palmolein oil), iodised salt",
+    "ingredients_normalized": [
+      "potatoes",
+      "edible vegetable oil",
+      "iodised salt"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:8747bfb2d930e38f9971ecd77e7e4eb4:default",
+    "elapsed_sec": 4.335,
+    "schema_valid": true,
+    "health_score": 91,
+    "risk_level": "Low",
+    "summary": "Classic salted potato chips are made from simple, natural ingredients but contain added oils and salt from frying. Enjoy them occasionally as a fun treat rather than an everyday snack.",
+    "user_insights": [
+      {
+        "impact": "Positive",
+        "title": "🟢 Great for Daily Snacking",
+        "description": "Based on its ingredients, this product fits well into regular everyday snacking for you."
+      },
+      {
+        "impact": "Neutral",
+        "title": "Enjoy in Moderation",
+        "description": "These chips are a simple and tasty treat made from basic ingredients, but the frying oil and salt mean you should keep your portions small."
+      }
+    ],
+    "sources_used": [
+      "pubmed.ncbi.nlm.nih.gov",
+      "efsa.europa.eu"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "potatoes",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Potatoes are whole, natural foods that provide wholesome energy and important nutrients like potassium."
+        },
+        {
+          "ingredient": "edible vegetable oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Edible vegetable oil adds extra fat and calories from frying, which is best enjoyed in moderation."
+        },
+        {
+          "ingredient": "iodised salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Iodised salt is added for flavor and essential iodine, but keeping an eye on your salt intake is always wise."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 91,
+      "final_score": 91,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        75,
+        92
+      ],
+      "risk_match": true,
+      "expected_risk": "Low",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_014",
+    "group": "moderate_indian",
+    "pair_id": null,
+    "product_name": "Instant Masala Noodles",
+    "ingredients_raw": "Refined wheat flour, palm oil, iodised salt, wheat gluten, acidity regulator (501(i)), emulsifier (451(i)), monosodium glutamate, preservative (INS 211), spices, garlic powder, turmeric",
+    "ingredients_normalized": [
+      "refined wheat flour",
+      "palm oil",
+      "iodised salt",
+      "wheat gluten",
+      "acidity regulator (501(i))",
+      "emulsifier (451(i))",
+      "monosodium glutamate",
+      "preservative (ins 211)",
+      "spices",
+      "garlic powder",
+      "turmeric"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:da034fe7dd7f162a722a62583beed45c:default",
+    "elapsed_sec": 4.597,
+    "schema_valid": true,
+    "health_score": 54,
+    "risk_level": "Medium",
+    "summary": "These instant noodles rely on refined flour and processed fats that are best kept as an occasional treat rather than a daily meal. Try to balance your pantry with more whole-food snacks to support your everyday well-being.",
+    "user_insights": [
+      {
+        "impact": "Neutral",
+        "title": "🟡 Only Good for Occasional Eating",
+        "description": "This product has a few ingredients to watch, so enjoy it occasionally rather than every day."
+      },
+      {
+        "impact": "Negative",
+        "title": "Heavy Processing and Additives",
+        "description": "Your food contains refined flour and artificial preservatives, which offer very little nutritional value for your daily needs."
+      },
+      {
+        "impact": "Neutral",
+        "title": "Occasional Enjoyment",
+        "description": "Enjoying these noodles once in a while is fine, but try to keep them out of your regular daily routine."
+      }
+    ],
+    "sources_used": [
+      "fssai.gov.in",
+      "pubmed.ncbi.nlm.nih.gov",
+      "applications.emro.who.int",
+      "fda.gov"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "refined wheat flour",
+          "category": "moderate",
+          "points": -10,
+          "reason": "It is heavily processed and lacks the fiber and nutrients found in whole grains."
+        },
+        {
+          "ingredient": "palm oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "It is high in saturated fats, which can impact your heart health if consumed often."
+        },
+        {
+          "ingredient": "iodised salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "It adds necessary iodine but provides a high amount of sodium that should be kept in check."
+        },
+        {
+          "ingredient": "acidity regulator (501(i))",
+          "category": "mild",
+          "points": -4,
+          "reason": "It is a commonly used food additive to help control the acidity and texture of the product."
+        },
+        {
+          "ingredient": "emulsifier (451(i))",
+          "category": "mild",
+          "points": -4,
+          "reason": "It helps mix ingredients smoothly together for a consistent texture."
+        },
+        {
+          "ingredient": "monosodium glutamate",
+          "category": "moderate",
+          "points": -10,
+          "reason": "It is a flavor enhancer that adds a savory taste, though some people prefer to limit it."
+        },
+        {
+          "ingredient": "preservative (ins 211)",
+          "category": "mild",
+          "points": -4,
+          "reason": "It is an artificial preservative used to extend the shelf life of your food."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 54,
+      "final_score": 54,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        45,
+        74
+      ],
+      "risk_match": true,
+      "expected_risk": "Medium",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_015",
+    "group": "moderate_indian",
+    "pair_id": null,
+    "product_name": "Chocolate Cream Biscuits",
+    "ingredients_raw": "Refined wheat flour, refined sugar, palm oil, cocoa solids, invert sugar syrup, emulsifier (INS 471), raising agents, iodised salt, artificial vanilla flavor",
+    "ingredients_normalized": [
+      "refined wheat flour",
+      "refined sugar",
+      "palm oil",
+      "cocoa solids",
+      "invert sugar syrup",
+      "emulsifier (ins 471)",
+      "raising agents",
+      "iodised salt",
+      "artificial vanilla flavor"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:4f70f5f618cee7d2e0c96136244b64a0:default",
+    "elapsed_sec": 3.678,
+    "schema_valid": true,
+    "health_score": 49,
+    "risk_level": "Medium",
+    "summary": "These chocolate cream biscuits are a sweet treat best enjoyed only occasionally due to their high sugar and refined oil content. Try to balance your snack choices with wholesome, whole-food options to better support your daily wellness.",
+    "user_insights": [
+      {
+        "impact": "Neutral",
+        "title": "🟡 Only Good for Occasional Eating",
+        "description": "This product has a few ingredients to watch, so enjoy it occasionally rather than every day."
+      },
+      {
+        "impact": "Negative",
+        "title": "High in Processed Ingredients",
+        "description": "Your snack relies heavily on refined flour, palm oil, and sugar, which offer very little nutritional value for your body."
+      },
+      {
+        "impact": "Positive",
+        "title": "Contains Real Cocoa",
+        "description": "You get a small touch of wholesome cocoa solids, which brings natural antioxidant benefits to your treat."
+      }
+    ],
+    "sources_used": [
+      "fssai.gov.in",
+      "pubmed.ncbi.nlm.nih.gov",
+      "iris.who.int"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "refined wheat flour",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This is a heavily milled grain lacking the fiber found in whole wheat."
+        },
+        {
+          "ingredient": "refined sugar",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Provides empty calories and can cause quick spikes in your blood sugar."
+        },
+        {
+          "ingredient": "palm oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "A saturated fat that is heavily processed and best consumed in moderation."
+        },
+        {
+          "ingredient": "cocoa solids",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Contains wholesome natural compounds and antioxidants that support your wellbeing."
+        },
+        {
+          "ingredient": "invert sugar syrup",
+          "category": "moderate",
+          "points": -10,
+          "reason": "A liquid sweetener that adds extra processed sugar to your diet."
+        },
+        {
+          "ingredient": "emulsifier (ins 471)",
+          "category": "mild",
+          "points": -4,
+          "reason": "A processing additive used to blend the ingredients smoothly together."
+        },
+        {
+          "ingredient": "raising agents",
+          "category": "mild",
+          "points": -4,
+          "reason": "Common food helpers used to give the biscuits a light and airy texture."
+        },
+        {
+          "ingredient": "iodised salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Added for flavor and essential dietary iodine, though best kept in moderation."
+        },
+        {
+          "ingredient": "artificial vanilla flavor",
+          "category": "mild",
+          "points": -4,
+          "reason": "A synthetic flavoring added to enhance the sweet taste and aroma."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 49,
+      "final_score": 49,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        45,
+        74
+      ],
+      "risk_match": true,
+      "expected_risk": "Medium",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_016",
+    "group": "moderate_indian",
+    "pair_id": null,
+    "product_name": "Packaged Mango Fruit Drink",
+    "ingredients_raw": "Water, mango pulp, sugar, high fructose corn syrup, citric acid (INS 330), preservative (INS 211), tartrazine (INS 102)",
+    "ingredients_normalized": [
+      "water",
+      "mango pulp",
+      "sugar",
+      "high fructose corn syrup",
+      "citric acid (ins 330)",
+      "preservative (ins 211)",
+      "tartrazine (ins 102)"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:5ce774187762078d015f332c5b668efa:default",
+    "elapsed_sec": 2.708,
+    "schema_valid": true,
+    "health_score": 37,
+    "risk_level": "High",
+    "summary": "This packaged mango drink contains a heavy amount of added sugars and artificial dyes that outweigh its mild fruit content. Consider swapping it for fresh fruit or homemade alternatives to better support your health goals.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "Regular consumption of this product poses significant health risks for you and is best avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "High Sugar and Additive Load",
+        "description": "Your drink contains heavy sweeteners and artificial dyes that are best kept to a minimum for long-term health."
+      }
+    ],
+    "sources_used": [
+      "1mg.com",
+      "fssai.gov.in",
+      "cdn.who.int"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "mango pulp",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Mango pulp provides natural fruit goodness, vitamins, and dietary fiber."
+        },
+        {
+          "ingredient": "sugar",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Added sugar provides empty calories and can raise your blood sugar quickly."
+        },
+        {
+          "ingredient": "high fructose corn syrup",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This heavily processed sweetener is linked to weight gain and metabolic health concerns."
+        },
+        {
+          "ingredient": "citric acid (ins 330)",
+          "category": "mild",
+          "points": -4,
+          "reason": "Citric acid is a common and safe additive used to control tartness and preserve freshness."
+        },
+        {
+          "ingredient": "preservative (ins 211)",
+          "category": "mild",
+          "points": -4,
+          "reason": "Sodium benzoate helps prevent microbial growth and keep the beverage shelf-stable."
+        },
+        {
+          "ingredient": "tartrazine (ins 102)",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This synthetic artificial dye is known to cause allergic sensitivities and hyperactivity in some people."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 37,
+      "final_score": 37,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        25,
+        50
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_017",
+    "group": "moderate_international",
+    "pair_id": null,
+    "product_name": "Zero Sugar Cola",
+    "ingredients_raw": "Carbonated water, caramel color (150d), phosphoric acid, aspartame, acesulfame potassium, potassium benzoate, caffeine, natural flavors",
+    "ingredients_normalized": [
+      "carbonated water",
+      "caramel color (150d)",
+      "phosphoric acid",
+      "aspartame",
+      "acesulfame potassium",
+      "potassium benzoate",
+      "caffeine",
+      "natural flavors"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:198a4953dff93acb5d0d69f4c153e7f3:default",
+    "elapsed_sec": 2.994,
+    "schema_valid": true,
+    "health_score": 48,
+    "risk_level": "Medium",
+    "summary": "This zero-sugar cola lets you enjoy a sweet, bubbly drink without the calories, but it contains artificial sweeteners and acids that are best kept to a minimum. For a healthier daily routine, try swapping it out for naturally flavored sparkling water or herbal teas.",
+    "user_insights": [
+      {
+        "impact": "Neutral",
+        "title": "🟡 Only Good for Occasional Eating",
+        "description": "This product has a few ingredients to watch, so enjoy it occasionally rather than every day."
+      },
+      {
+        "impact": "Negative",
+        "title": "Artificial Additives and Sweeteners",
+        "description": "Your drink relies heavily on artificial sweeteners and acids, which means it lacks any real nutritional value for your body."
+      },
+      {
+        "impact": "Neutral",
+        "title": "Zero Sugar Choice",
+        "description": "Choosing this helps you avoid extra calories and sugar spikes, but you should still enjoy it only as an occasional treat."
+      }
+    ],
+    "sources_used": [
+      "ewg.org",
+      "healthline.com",
+      "fssai.gov.in",
+      "pubmed.ncbi.nlm.nih.gov",
+      "efsa.europa.eu"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "caramel color (150d)",
+          "category": "moderate",
+          "points": -10,
+          "reason": "A processed food coloring used to give the cola its rich brown hue."
+        },
+        {
+          "ingredient": "phosphoric acid",
+          "category": "moderate",
+          "points": -10,
+          "reason": "An acid used to add tartness and preserve the drink's sharp taste, which can affect tooth enamel over time."
+        },
+        {
+          "ingredient": "aspartame",
+          "category": "moderate",
+          "points": -10,
+          "reason": "An artificial sweetener used to provide sweetness without adding calories or sugar."
+        },
+        {
+          "ingredient": "acesulfame potassium",
+          "category": "moderate",
+          "points": -10,
+          "reason": "A zero-calorie artificial sweetener often paired with other sweeteners to enhance the taste."
+        },
+        {
+          "ingredient": "potassium benzoate",
+          "category": "mild",
+          "points": -4,
+          "reason": "A chemical preservative used to prevent mold and bacteria growth in the beverage."
+        },
+        {
+          "ingredient": "caffeine",
+          "category": "mild",
+          "points": -4,
+          "reason": "A mild stimulant added to give you a quick energy boost and characteristic cola flavor."
+        },
+        {
+          "ingredient": "natural flavors",
+          "category": "mild",
+          "points": -4,
+          "reason": "Processed flavoring compounds added to replicate the traditional taste of cola."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 48,
+      "final_score": 48,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        45,
+        74
+      ],
+      "risk_match": true,
+      "expected_risk": "Medium",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_018",
+    "group": "moderate_international",
+    "pair_id": null,
+    "product_name": "Commercial White Sandwich Bread",
+    "ingredients_raw": "Refined wheat flour, water, sugar, yeast, vegetable oil, iodised salt, emulsifier (INS 471), potassium bromate, calcium propionate",
+    "ingredients_normalized": [
+      "refined wheat flour",
+      "water",
+      "sugar",
+      "yeast",
+      "vegetable oil",
+      "iodised salt",
+      "emulsifier (ins 471)",
+      "potassium bromate",
+      "calcium propionate"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:2a4d1d40018dbcddabac7578d78f508b:default",
+    "elapsed_sec": 3.466,
+    "schema_valid": true,
+    "health_score": 33,
+    "risk_level": "High",
+    "summary": "This commercial white sandwich bread contains heavily processed ingredients and a concerning additive that is restricted in many regions. You should consider swapping it for a whole grain or sprouted alternative to better support your daily nutrition.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "Regular consumption of this product poses significant health risks for you and is best avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Contains Additives of Concern",
+        "description": "Your bread includes potassium bromate, an ingredient that is restricted or banned in many parts of the world due to safety issues."
+      },
+      {
+        "impact": "Negative",
+        "title": "Low in Nutritional Value",
+        "description": "Because your product uses refined wheat flour and added sugars, it lacks the fiber and nutrients found in whole grain options."
+      }
+    ],
+    "sources_used": [
+      "fssai.gov.in"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "refined wheat flour",
+          "category": "moderate",
+          "points": -10,
+          "reason": "It is heavily processed and stripped of natural fiber and nutrients."
+        },
+        {
+          "ingredient": "sugar",
+          "category": "moderate",
+          "points": -10,
+          "reason": "It adds extra refined sweetness without any nutritional value."
+        },
+        {
+          "ingredient": "vegetable oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "It is a processed fat that is often high in omega-6 fatty acids."
+        },
+        {
+          "ingredient": "iodised salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "It is a standard mineral additive that provides essential iodine."
+        },
+        {
+          "ingredient": "emulsifier (ins 471)",
+          "category": "mild",
+          "points": -4,
+          "reason": "It is a common processing aid used to maintain texture and mix ingredients."
+        },
+        {
+          "ingredient": "potassium bromate",
+          "category": "harmful",
+          "points": -25,
+          "reason": "It is a flour improver restricted or banned in many regions due to safety concerns."
+        },
+        {
+          "ingredient": "calcium propionate",
+          "category": "mild",
+          "points": -4,
+          "reason": "It is a standard chemical preservative used to prevent mold growth."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 33,
+      "final_score": 33,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        20,
+        44
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_019",
+    "group": "high_risk_additives",
+    "pair_id": null,
+    "product_name": "Neon Sour Gummy Candy",
+    "ingredients_raw": "High fructose corn syrup, refined sugar, hydrogenated palm oil, tartrazine (Yellow 5), Allura Red 40, Brilliant Blue (INS 133), TBHQ, citric acid",
+    "ingredients_normalized": [
+      "high fructose corn syrup",
+      "refined sugar",
+      "hydrogenated palm oil",
+      "tartrazine (yellow 5)",
+      "allura red 40",
+      "brilliant blue (ins 133)",
+      "tertiary butylhydroquinone",
+      "citric acid"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:fd575fb7a47394ce3084dbfe7b1f8f91:default",
+    "elapsed_sec": 4.661,
+    "schema_valid": true,
+    "health_score": 1,
+    "risk_level": "High",
+    "summary": "This candy is packed with artificial dyes, chemical preservatives, and heavy sweeteners that offer no nutritional value. You will feel much better choosing whole, natural foods to satisfy your sweet cravings instead.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "Regular consumption of this product poses significant health risks for you and is best avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Heavy on Artificial Additives",
+        "description": "Your snack contains multiple synthetic dyes, chemical preservatives, and heavily processed fats that do not support your long-term health."
+      },
+      {
+        "impact": "Negative",
+        "title": "Empty Calories from Sugars",
+        "description": "The combination of high fructose corn syrup and refined sugar means you are consuming a high amount of quick energy with zero vitamins or minerals."
+      }
+    ],
+    "sources_used": [
+      "pubmed.ncbi.nlm.nih.gov",
+      "iris.who.int",
+      "apps.who.int",
+      "cdn.who.int"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "high fructose corn syrup",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This heavily processed sweetener is linked to metabolic health concerns when consumed often."
+        },
+        {
+          "ingredient": "refined sugar",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This is a simple carbohydrate that provides empty calories without essential nutrients."
+        },
+        {
+          "ingredient": "hydrogenated palm oil",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This fat is treated to stay solid, which creates unhealthy processed fats that harm your heart."
+        },
+        {
+          "ingredient": "tartrazine (yellow 5)",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This synthetic food dye is a known artificial additive linked to sensitivities in some people."
+        },
+        {
+          "ingredient": "allura red 40",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This artificial coloring is a synthetic dye used for visual appeal rather than nutrition."
+        },
+        {
+          "ingredient": "brilliant blue (ins 133)",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This artificial color additive provides no nutritional value and is heavily processed."
+        },
+        {
+          "ingredient": "tertiary butylhydroquinone",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This chemical preservative keeps processed foods from spoiling but is not a wholesome ingredient."
+        },
+        {
+          "ingredient": "citric acid",
+          "category": "mild",
+          "points": -4,
+          "reason": "This common additive is used to give candies a tart taste and help preserve them."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": -64,
+      "final_score": 1,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        1,
+        15
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_020",
+    "group": "high_risk_additives",
+    "pair_id": null,
+    "product_name": "Synthetic Orange Fizzy Soda",
+    "ingredients_raw": "Carbonated water, sugar, acidity regulator (INS 330), sodium benzoate (INS 211), tartrazine, BHA, artificial orange flavor",
+    "ingredients_normalized": [
+      "carbonated water",
+      "sugar",
+      "acidity regulator (ins 330)",
+      "sodium benzoate (ins 211)",
+      "tartrazine",
+      "bha",
+      "artificial orange flavor"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:e13ef608bcc60afcb56253b43f6316b8:default",
+    "elapsed_sec": 2.565,
+    "schema_valid": true,
+    "health_score": 28,
+    "risk_level": "High",
+    "summary": "This fizzy soda is packed with refined sugar, synthetic dyes, and chemical preservatives that offer no nutritional value. You should limit your intake of this beverage and choose whole, natural refreshments instead.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "Regular consumption of this product poses significant health risks for you and is best avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Contains Synthetic Additives",
+        "description": "Your drink includes artificial coloring and chemical preservatives that you may want to avoid for better long-term wellness."
+      },
+      {
+        "impact": "Negative",
+        "title": "High in Added Sugars",
+        "description": "The refined sugar content can cause quick energy spikes followed by sudden fatigue."
+      }
+    ],
+    "sources_used": [
+      "fssai.gov.in",
+      "who.int",
+      "ewg.org"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "sugar",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Refined sugar provides empty calories and can cause rapid spikes in your blood sugar."
+        },
+        {
+          "ingredient": "acidity regulator (ins 330)",
+          "category": "mild",
+          "points": -4,
+          "reason": "This is citric acid used to balance the tartness and preserve flavor."
+        },
+        {
+          "ingredient": "sodium benzoate (ins 211)",
+          "category": "mild",
+          "points": -4,
+          "reason": "This is a common preservative used to prevent mold and bacteria growth."
+        },
+        {
+          "ingredient": "tartrazine",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This synthetic azo dye has been linked to allergic reactions and hyperactivity in sensitive individuals."
+        },
+        {
+          "ingredient": "bha",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This synthetic antioxidant is used to prevent spoilage but raises health concerns with long-term exposure."
+        },
+        {
+          "ingredient": "artificial orange flavor",
+          "category": "mild",
+          "points": -4,
+          "reason": "These are lab-created compounds added to mimic the taste of real oranges."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 28,
+      "final_score": 28,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        25,
+        50
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_021",
+    "group": "high_risk_additives",
+    "pair_id": null,
+    "product_name": "Processed Smoked Chicken Sausage",
+    "ingredients_raw": "Chicken meat, hydrogenated vegetable oil, sodium nitrite, monosodium glutamate, BHT, TBHQ, iodised salt, spices",
+    "ingredients_normalized": [
+      "chicken meat",
+      "hydrogenated vegetable oil",
+      "sodium nitrite",
+      "monosodium glutamate",
+      "bht",
+      "tertiary butylhydroquinone",
+      "iodised salt",
+      "spices"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:67104bee2044a67f1471ddde825b25c8:default",
+    "elapsed_sec": 5.476,
+    "schema_valid": true,
+    "health_score": 1,
+    "risk_level": "High",
+    "summary": "This processed sausage contains several synthetic preservatives and hydrogenated oils that are not ideal for your long-term wellness. You should consider swapping it for fresher, minimally processed protein sources more often.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "Regular consumption of this product poses significant health risks for you and is best avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Heavy Processing and Chemical Additives",
+        "description": "Your product contains multiple synthetic preservatives and hydrogenated oils that are best minimized in your regular diet."
+      },
+      {
+        "impact": "Positive",
+        "title": "Protein Source",
+        "description": "The chicken meat in your snack provides you with essential protein, though it is overshadowed by the heavy processing agents."
+      }
+    ],
+    "sources_used": [
+      "ewg.org",
+      "healthline.com",
+      "fssai.gov.in",
+      "pubmed.ncbi.nlm.nih.gov",
+      "apps.who.int"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "hydrogenated vegetable oil",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This contains trans fats that are harmful to your heart health."
+        },
+        {
+          "ingredient": "sodium nitrite",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This chemical preservative is linked to health concerns when consumed frequently."
+        },
+        {
+          "ingredient": "monosodium glutamate",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This flavor enhancer can sometimes cause headaches or sensitivities in certain people."
+        },
+        {
+          "ingredient": "bht",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This artificial preservative is a synthetic chemical added to prevent spoilage."
+        },
+        {
+          "ingredient": "tertiary butylhydroquinone",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This synthetic antioxidant is a chemical additive used to extend shelf life."
+        },
+        {
+          "ingredient": "iodised salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "This adds basic seasoning and essential iodine, though you should watch your overall salt intake."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 1,
+      "final_score": 1,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        1,
+        35
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_022",
+    "group": "high_risk_additives",
+    "pair_id": null,
+    "product_name": "Ultra-Processed Shortening Pastry",
+    "ingredients_raw": "Hydrogenated vegetable oil, trans fats, high fructose corn syrup, potassium bromate, Red 40, BHA, BHT, TBHQ, refined sugar, palm oil",
+    "ingredients_normalized": [
+      "hydrogenated vegetable oil",
+      "trans fats",
+      "high fructose corn syrup",
+      "potassium bromate",
+      "red 40",
+      "bha",
+      "bht",
+      "tertiary butylhydroquinone",
+      "refined sugar",
+      "palm oil"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:4698509eb038765d7032d4fd350b16f2:default",
+    "elapsed_sec": 5.113,
+    "schema_valid": true,
+    "health_score": 1,
+    "risk_level": "High",
+    "summary": "This pastry is packed with harmful trans fats, chemical preservatives, and artificial additives that can negatively impact your long-term health. You should try to choose whole, minimally processed snacks to better support your wellness.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "Regular consumption of this product poses significant health risks for you and is best avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "High Concentration of Artificial Additives",
+        "description": "Your product contains multiple synthetic preservatives, artificial dyes, and harmful trans fats that can place unnecessary stress on your body."
+      },
+      {
+        "impact": "Negative",
+        "title": "Lack of Wholesome Nutrition",
+        "description": "Because this item consists entirely of heavily processed ingredients, it offers your body virtually no beneficial nutrients or fiber."
+      }
+    ],
+    "sources_used": [
+      "healthline.com",
+      "webmd.com",
+      "fda.gov",
+      "ewg.org",
+      "fssai.gov.in"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "hydrogenated vegetable oil",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This processed fat can harm your heart health and raise your bad cholesterol levels."
+        },
+        {
+          "ingredient": "trans fats",
+          "category": "harmful",
+          "points": -25,
+          "reason": "These artificial fats are strongly linked to heart disease and block your healthy blood flow."
+        },
+        {
+          "ingredient": "high fructose corn syrup",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This heavy sweetener can lead to weight gain, blood sugar spikes, and liver stress."
+        },
+        {
+          "ingredient": "potassium bromate",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This additive is a banned or restricted chemical in many regions due to potential cancer risks."
+        },
+        {
+          "ingredient": "red 40",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This artificial food dye can cause allergic reactions and behavioral issues, especially in children."
+        },
+        {
+          "ingredient": "bha",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This chemical preservative is considered a potential cancer-causing agent with long-term exposure."
+        },
+        {
+          "ingredient": "bht",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This synthetic preservative can disrupt your hormones and cause negative health effects over time."
+        },
+        {
+          "ingredient": "tertiary butylhydroquinone",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This chemical preservative (TBHQ) can be toxic in high amounts and harms your immune system."
+        },
+        {
+          "ingredient": "refined sugar",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Eating too much refined sugar can cause rapid energy crashes and weight gain."
+        },
+        {
+          "ingredient": "palm oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This oil is high in saturated fats that can negatively impact your heart health."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": -120,
+      "final_score": 1,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        1,
+        5
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_023",
+    "group": "high_risk_additives",
+    "pair_id": null,
+    "product_name": "Instant Blue Rasam Soup Mix",
+    "ingredients_raw": "Palm oil, monosodium glutamate, sodium nitrite, INS 133, TBHQ, tartrazine, refined sugar, iodised salt, acidity regulator",
+    "ingredients_normalized": [
+      "palm oil",
+      "monosodium glutamate",
+      "sodium nitrite",
+      "ins 133",
+      "tertiary butylhydroquinone",
+      "tartrazine",
+      "refined sugar",
+      "iodised salt",
+      "acidity regulator"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:1b86febf6f2e755008d9425ec1f3516d:default",
+    "elapsed_sec": 2.878,
+    "schema_valid": true,
+    "health_score": 1,
+    "risk_level": "High",
+    "summary": "This instant soup mix relies heavily on artificial colors, chemical preservatives, and refined ingredients rather than wholesome foods. You will be better off choosing fresh, homemade alternatives to nourish your body properly.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "Regular consumption of this product poses significant health risks for you and is best avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Artificial Additives Present",
+        "description": "Your product contains synthetic food dyes and preservatives like TBHQ that do not support your long-term health goals."
+      }
+    ],
+    "sources_used": [
+      "fssai.gov.in",
+      "static.ewg.org",
+      "pubmed.ncbi.nlm.nih.gov",
+      "apps.who.int",
+      "accessdata.fda.gov"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "palm oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "High in saturated fats which you should consume in moderation for heart health."
+        },
+        {
+          "ingredient": "monosodium glutamate",
+          "category": "moderate",
+          "points": -10,
+          "reason": "A flavor enhancer that can cause mild sensitivities in some people when used in processed foods."
+        },
+        {
+          "ingredient": "sodium nitrite",
+          "category": "moderate",
+          "points": -10,
+          "reason": "A chemical preservative that is best limited in your daily diet."
+        },
+        {
+          "ingredient": "ins 133",
+          "category": "harmful",
+          "points": -25,
+          "reason": "An artificial synthetic food dye (Brilliant Blue) that adds no nutritional value."
+        },
+        {
+          "ingredient": "tertiary butylhydroquinone",
+          "category": "harmful",
+          "points": -25,
+          "reason": "A synthetic chemical preservative (TBHQ) used to extend shelf life."
+        },
+        {
+          "ingredient": "tartrazine",
+          "category": "harmful",
+          "points": -25,
+          "reason": "An artificial yellow food dye linked to allergic reactions and sensitivities."
+        },
+        {
+          "ingredient": "refined sugar",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Provides empty calories and can cause energy spikes if eaten frequently."
+        },
+        {
+          "ingredient": "iodised salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Adds essential iodine but contributes to your daily sodium intake."
+        },
+        {
+          "ingredient": "acidity regulator",
+          "category": "mild",
+          "points": -4,
+          "reason": "A processing agent used to balance the flavor and stability of your soup."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": -23,
+      "final_score": 1,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        1,
+        15
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_024",
+    "group": "allergy_override",
+    "pair_id": null,
+    "product_name": "Oats & Roasted Peanut Bar",
+    "ingredients_raw": "Whole grain oats, roasted peanuts, almonds, flax seeds, cinnamon",
+    "ingredients_normalized": [
+      "whole grain oats",
+      "roasted peanuts",
+      "almonds",
+      "flax seeds",
+      "cinnamon"
+    ],
+    "health_profile": {
+      "allergies": [
+        "peanut"
+      ],
+      "medical_conditions": [],
+      "diet_recommendations": ""
+    },
+    "cache_key": "v3:5726da1fc93c164d8dfd8940665d97b2:aa13fde33b3128472fe233119d82abc9",
+    "elapsed_sec": 2.689,
+    "schema_valid": true,
+    "health_score": 80,
+    "risk_level": "High",
+    "summary": "This bar is made with healthy, wholesome ingredients like oats and flax seeds, but you should avoid it because it contains peanuts. Please choose a peanut-free alternative to keep yourself safe.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "This product contains an ingredient matching your allergy profile and should be avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Peanut Allergy Alert",
+        "description": "You must avoid this product because it contains roasted peanuts, which triggers your stated allergy."
+      },
+      {
+        "impact": "Positive",
+        "title": "Wholesome Ingredients",
+        "description": "Aside from your allergy restriction, the recipe features nutritious oats, almonds, and flax seeds."
+      }
+    ],
+    "sources_used": [
+      "healthline.com",
+      "fda.gov"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "whole grain oats",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Provides wholesome whole grains rich in fiber for your heart and digestion."
+        },
+        {
+          "ingredient": "roasted peanuts",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Offers nutritious plant protein and healthy fats, though it triggers your peanut allergy."
+        },
+        {
+          "ingredient": "roasted peanuts",
+          "category": "allergy_conflict",
+          "points": -30,
+          "reason": "Direct allergy conflict with your profile."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 80,
+      "final_score": 80,
+      "allergy_risk_override": true
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        70,
+        88
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_025",
+    "group": "allergy_override",
+    "pair_id": null,
+    "product_name": "Whey Protein Isolate Shake",
+    "ingredients_raw": "Whey protein isolate, cocoa powder, oats, sunflower lecithin, natural vanilla flavor",
+    "ingredients_normalized": [
+      "whey protein isolate",
+      "cocoa powder",
+      "oats",
+      "sunflower lecithin",
+      "natural vanilla flavor"
+    ],
+    "health_profile": {
+      "allergies": [
+        "milk"
+      ],
+      "medical_conditions": [],
+      "diet_recommendations": ""
+    },
+    "cache_key": "v3:03210947b0e1316ae4d93d46644388c1:897b0f5e9907facde0b02e5447c527db",
+    "elapsed_sec": 16.334,
+    "schema_valid": true,
+    "health_score": 72,
+    "risk_level": "High",
+    "summary": "This shake is not safe for you because it contains whey protein isolate, which is a milk product that triggers your allergy. You should choose a plant-based protein alternative to avoid any risk of an allergic reaction.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "This product contains an ingredient matching your allergy profile and should be avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Milk Allergy Alert",
+        "description": "You have a milk allergy, and this product contains whey protein isolate, which is a milk derivative. Consuming this could cause an allergic reaction, so you should avoid it."
+      },
+      {
+        "impact": "Positive",
+        "title": "Whole Food Ingredients",
+        "description": "Aside from the allergen, the product includes wholesome ingredients like oats and cocoa, which are generally good for your health if you did not have this specific allergy."
+      }
+    ],
+    "sources_used": [
+      "ewg.org",
+      "1mg.com"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "whey protein isolate",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "It is a high-quality protein source derived from milk that supports muscle repair and growth."
+        },
+        {
+          "ingredient": "cocoa powder",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "It provides antioxidants and natural flavor without added sugars."
+        },
+        {
+          "ingredient": "sunflower lecithin",
+          "category": "mild",
+          "points": -4,
+          "reason": "It is a common emulsifier used to keep the ingredients mixed together smoothly."
+        },
+        {
+          "ingredient": "natural vanilla flavor",
+          "category": "mild",
+          "points": -4,
+          "reason": "It is a flavoring agent used to enhance the taste of the shake."
+        },
+        {
+          "ingredient": "whey protein isolate",
+          "category": "allergy_conflict",
+          "points": -30,
+          "reason": "Direct allergy conflict with your profile."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 72,
+      "final_score": 72,
+      "allergy_risk_override": true
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        60,
+        80
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_026",
+    "group": "allergy_override",
+    "pair_id": null,
+    "product_name": "Whole Grain Digestive Cookie",
+    "ingredients_raw": "Whole wheat flour, oats, soy lecithin, sunflower oil, rock salt",
+    "ingredients_normalized": [
+      "whole wheat flour",
+      "oats",
+      "soy lecithin",
+      "sunflower oil",
+      "rock salt"
+    ],
+    "health_profile": {
+      "allergies": [
+        "soy"
+      ],
+      "medical_conditions": [],
+      "diet_recommendations": ""
+    },
+    "cache_key": "v3:78bd7591fa84704f1a96234978d3c6ca:ea80529c4f0b1fa9b4aabac6fa0f9b18",
+    "elapsed_sec": 2.681,
+    "schema_valid": true,
+    "health_score": 62,
+    "risk_level": "High",
+    "summary": "These whole grain cookies contain beneficial ingredients like oats and whole wheat flour, but they also contain soy lecithin which triggers your soy allergy. Because of your allergy, you should skip this product and choose a soy-free alternative instead.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "This product contains an ingredient matching your allergy profile and should be avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Soy Allergy Alert",
+        "description": "These cookies contain soy lecithin, which conflicts directly with your soy allergy and should be avoided to keep you safe."
+      }
+    ],
+    "sources_used": [
+      "fssai.gov.in",
+      "ingredex"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "whole wheat flour",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Provides wholesome whole grains and dietary fiber."
+        },
+        {
+          "ingredient": "oats",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Offers heart-healthy soluble fiber and important nutrients."
+        },
+        {
+          "ingredient": "soy lecithin",
+          "category": "mild",
+          "points": -4,
+          "reason": "Used in small amounts as a common food emulsifier."
+        },
+        {
+          "ingredient": "sunflower oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "A refined plant oil used to add texture and moisture."
+        },
+        {
+          "ingredient": "rock salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Added for seasoning and flavor enhancement."
+        },
+        {
+          "ingredient": "soy lecithin",
+          "category": "allergy_conflict",
+          "points": -30,
+          "reason": "Direct allergy conflict with your profile."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 62,
+      "final_score": 62,
+      "allergy_risk_override": true
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        60,
+        85
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_027",
+    "group": "allergy_override",
+    "pair_id": null,
+    "product_name": "Crunchy Almond Granola",
+    "ingredients_raw": "Whole oats, almonds, pumpkin seeds, honey, cinnamon",
+    "ingredients_normalized": [
+      "whole oats",
+      "almonds",
+      "pumpkin seeds",
+      "honey",
+      "cinnamon"
+    ],
+    "health_profile": {
+      "allergies": [
+        "almond"
+      ],
+      "medical_conditions": [],
+      "diet_recommendations": ""
+    },
+    "cache_key": "v3:9459b45be35a549c1d0e5032cdd63187:34bce5e0909b215f3cfda807d7d99bb3",
+    "elapsed_sec": 2.367,
+    "schema_valid": true,
+    "health_score": 70,
+    "risk_level": "High",
+    "summary": "This granola contains almonds, which directly conflicts with your allergy profile and makes it unsafe for you to consume. Please look for a nut-free alternative to protect your health.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "This product contains an ingredient matching your allergy profile and should be avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Allergy Alert",
+        "description": "You have a listed allergy to almonds, and this product contains almonds, making it unsafe for you to eat."
+      },
+      {
+        "impact": "Positive",
+        "title": "Whole Food Ingredients",
+        "description": "Aside from your allergy concern, your food choices include wonderful wholesome ingredients like whole oats and pumpkin seeds."
+      }
+    ],
+    "sources_used": [
+      "fda.gov",
+      "healthline.com",
+      "webmd.com",
+      "pubmed.ncbi.nlm.nih.gov"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "whole oats",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "A wholesome whole grain packed with fiber that supports your heart and digestion."
+        },
+        {
+          "ingredient": "almonds",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "A nutrient-dense nut providing healthy fats and protein, though it triggers your allergy."
+        },
+        {
+          "ingredient": "honey",
+          "category": "moderate",
+          "points": -10,
+          "reason": "A natural sweetener that still adds concentrated sugar to your diet."
+        },
+        {
+          "ingredient": "almonds",
+          "category": "allergy_conflict",
+          "points": -30,
+          "reason": "Direct allergy conflict with your profile."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 70,
+      "final_score": 70,
+      "allergy_risk_override": true
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        65,
+        90
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_028",
+    "group": "allergy_override",
+    "pair_id": null,
+    "product_name": "Milk & Wheat Bakery Bun",
+    "ingredients_raw": "Wheat flour, milk powder, whole eggs, butter, yeast, sugar",
+    "ingredients_normalized": [
+      "wheat flour",
+      "milk powder",
+      "whole eggs",
+      "butter",
+      "yeast",
+      "sugar"
+    ],
+    "health_profile": {
+      "allergies": [
+        "wheat",
+        "milk"
+      ],
+      "medical_conditions": [],
+      "diet_recommendations": ""
+    },
+    "cache_key": "v3:428f37fc62e14319be914e1b17258738:027ea5af035ab6ca813b302a962ca570",
+    "elapsed_sec": 2.345,
+    "schema_valid": true,
+    "health_score": 5,
+    "risk_level": "High",
+    "summary": "This bakery bun is unsafe for you because it contains both wheat and dairy ingredients that trigger your allergies. Please choose allergy-friendly, wheat-free and dairy-free alternatives to protect your health.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "This product contains an ingredient matching your allergy profile and should be avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Severe Allergy Risk",
+        "description": "Because you have allergies to both wheat and milk, this bakery bun poses a direct threat to your health and should be avoided completely."
+      }
+    ],
+    "sources_used": [
+      "fssai.gov.in",
+      "ingredex"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "wheat flour",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Refined wheat flour undergoes processing that removes much of its natural fiber."
+        },
+        {
+          "ingredient": "milk powder",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Processed dairy ingredient containing concentrated milk solids."
+        },
+        {
+          "ingredient": "whole eggs",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Provides wholesome protein and essential nutrients."
+        },
+        {
+          "ingredient": "butter",
+          "category": "moderate",
+          "points": -10,
+          "reason": "High in saturated fat, which should be eaten in moderation."
+        },
+        {
+          "ingredient": "sugar",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Added sweetener that provides empty calories with no nutritional benefits."
+        },
+        {
+          "ingredient": "wheat flour",
+          "category": "allergy_conflict",
+          "points": -30,
+          "reason": "Direct allergy conflict with your profile."
+        },
+        {
+          "ingredient": "milk powder",
+          "category": "allergy_conflict",
+          "points": -30,
+          "reason": "Direct allergy conflict with your profile."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 5,
+      "final_score": 5,
+      "allergy_risk_override": true
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        1,
+        45
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_029",
+    "group": "profile_conflicts",
+    "pair_id": null,
+    "product_name": "Salted Sev Bhujia",
+    "ingredients_raw": "Chickpea flour, palm oil, iodised salt, red chilli, turmeric, black pepper, asafoetida",
+    "ingredients_normalized": [
+      "chickpea flour",
+      "palm oil",
+      "iodised salt",
+      "red chilli",
+      "turmeric",
+      "black pepper",
+      "asafoetida"
+    ],
+    "health_profile": {
+      "allergies": [],
+      "medical_conditions": [
+        "Hypertension"
+      ],
+      "diet_recommendations": "Low sodium diet"
+    },
+    "cache_key": "v3:92ca615c7a0db3f057e2e49e72b24946:4c1097df2f3b43da73a9eaf39d868ae9",
+    "elapsed_sec": 7.301,
+    "schema_valid": true,
+    "health_score": 56,
+    "risk_level": "Medium",
+    "summary": "This snack contains chickpea flour for protein, but it is high in sodium and palm oil which conflict with your hypertension and low sodium goals. It is best for you to choose a lower-sodium, heart-healthy alternative instead.",
+    "user_insights": [
+      {
+        "impact": "Neutral",
+        "title": "🟡 Only Good for Occasional Eating",
+        "description": "This product has a few ingredients to watch, so enjoy it occasionally rather than every day."
+      },
+      {
+        "impact": "Negative",
+        "title": "Hypertension and Sodium Conflict",
+        "description": "Because you have hypertension and follow a low sodium diet, the added salt in this snack can negatively impact your blood pressure management."
+      }
+    ],
+    "sources_used": [
+      "pubmed.ncbi.nlm.nih.gov",
+      "healthline.com",
+      "fssai.gov.in"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "chickpea flour",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Provides wholesome plant protein and fiber from whole pulses."
+        },
+        {
+          "ingredient": "palm oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "A refined tropical oil that is high in saturated fat."
+        },
+        {
+          "ingredient": "iodised salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Added salt used for seasoning and essential iodine intake."
+        },
+        {
+          "ingredient": "High sodium content conflicts with your hypertension.",
+          "category": "condition_conflict",
+          "points": -20,
+          "reason": "Conflicts with a medical condition in your profile."
+        },
+        {
+          "ingredient": "High sodium content conflicts with your low sodium diet goal.",
+          "category": "diet_violation",
+          "points": -15,
+          "reason": "Violates your dietary goals or restrictions."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 56,
+      "final_score": 56,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        45,
+        78
+      ],
+      "risk_match": true,
+      "expected_risk": "Medium",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_030",
+    "group": "profile_conflicts",
+    "pair_id": null,
+    "product_name": "Honey Frosted Breakfast Cereal",
+    "ingredients_raw": "Refined wheat flour, refined sugar, high fructose corn syrup, maltodextrin, iodised salt, added vitamins",
+    "ingredients_normalized": [
+      "refined wheat flour",
+      "refined sugar",
+      "high fructose corn syrup",
+      "maltodextrin",
+      "iodised salt",
+      "added vitamins"
+    ],
+    "health_profile": {
+      "allergies": [],
+      "medical_conditions": [
+        "Type 2 Diabetes"
+      ],
+      "diet_recommendations": "Low glycemic, no added sugar"
+    },
+    "cache_key": "v3:88a3e37d34e885fcd28083e1fd122890:1965531d97fec3d013394ec068324953",
+    "elapsed_sec": 2.363,
+    "schema_valid": true,
+    "health_score": 6,
+    "risk_level": "High",
+    "summary": "This breakfast cereal contains multiple ingredients that will spike your blood sugar and conflict directly with your health goals. You should avoid this product and choose high-fiber, unsweetened alternatives instead.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "Regular consumption of this product poses significant health risks for you and is best avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Conflict with Your Diabetes Management",
+        "description": "Because you have Type 2 Diabetes and aim for a low glycemic, no added sugar diet, this cereal will cause rapid spikes in your blood sugar due to its heavy sugar and refined flour content."
+      }
+    ],
+    "sources_used": [
+      "healthline.com",
+      "webmd.com",
+      "fssai.gov.in",
+      "pubmed.ncbi.nlm.nih.gov"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "refined wheat flour",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This heavily processed grain lacks fiber and can cause rapid spikes in your blood sugar."
+        },
+        {
+          "ingredient": "refined sugar",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Added sugars provide empty calories and negatively impact your blood sugar management."
+        },
+        {
+          "ingredient": "high fructose corn syrup",
+          "category": "harmful",
+          "points": -25,
+          "reason": "This heavily processed sweetener is strongly linked to insulin resistance and metabolic issues."
+        },
+        {
+          "ingredient": "maltodextrin",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This is a rapidly absorbed starch that behaves like sugar in your body."
+        },
+        {
+          "ingredient": "iodised salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Added in small amounts for seasoning and essential iodine."
+        },
+        {
+          "ingredient": "High sugar content for Type 2 Diabetes",
+          "category": "condition_conflict",
+          "points": -20,
+          "reason": "Conflicts with a medical condition in your profile."
+        },
+        {
+          "ingredient": "Contains added sugar and refined grains violating no added sugar and low glycemic diet",
+          "category": "diet_violation",
+          "points": -15,
+          "reason": "Violates your dietary goals or restrictions."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 6,
+      "final_score": 6,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        1,
+        44
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_031",
+    "group": "profile_conflicts",
+    "pair_id": null,
+    "product_name": "Crispy Fried Murukku",
+    "ingredients_raw": "Rice flour, palmolein oil, hydrogenated fat, butter, iodised salt, cumin seeds",
+    "ingredients_normalized": [
+      "rice flour",
+      "palmolein oil",
+      "hydrogenated fat",
+      "butter",
+      "iodised salt",
+      "cumin seeds"
+    ],
+    "health_profile": {
+      "allergies": [],
+      "medical_conditions": [
+        "High Cholesterol"
+      ],
+      "diet_recommendations": "Heart-healthy low saturated fat"
+    },
+    "cache_key": "v3:f1f85d09f76ea39af14752c38ba3dc76:3eb1416d50bbf199d1a07b7e4ec2726d",
+    "elapsed_sec": 3.325,
+    "schema_valid": true,
+    "health_score": 16,
+    "risk_level": "High",
+    "summary": "This crispy snack contains hydrogenated fats and oils that conflict directly with your high cholesterol and heart-healthy goals. You should look for baked or air-popped alternatives to protect your heart.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "Regular consumption of this product poses significant health risks for you and is best avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Heart Health and Cholesterol Conflict",
+        "description": "Because you are managing high cholesterol and following a low saturated fat diet, the hydrogenated fat, palmolein oil, and butter in this snack make it a poor choice for your daily routine."
+      }
+    ],
+    "sources_used": [
+      "fssai.gov.in",
+      "pubmed.ncbi.nlm.nih.gov"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "palmolein oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This refined oil contains high levels of saturated fat, which can impact your heart health."
+        },
+        {
+          "ingredient": "hydrogenated fat",
+          "category": "harmful",
+          "points": -25,
+          "reason": "Hydrogenated fats contain unhealthy fats that raise your bad cholesterol levels and harm heart health."
+        },
+        {
+          "ingredient": "butter",
+          "category": "moderate",
+          "points": -10,
+          "reason": "Butter is high in saturated fats that you need to limit for your heart condition."
+        },
+        {
+          "ingredient": "iodised salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Added salt provides essential iodine but should be consumed in moderation."
+        },
+        {
+          "ingredient": "High saturated fat from hydrogenated fat and butter for high cholesterol",
+          "category": "condition_conflict",
+          "points": -20,
+          "reason": "Conflicts with a medical condition in your profile."
+        },
+        {
+          "ingredient": "High saturated fat content conflicts with your heart-healthy low saturated fat goal",
+          "category": "diet_violation",
+          "points": -15,
+          "reason": "Violates your dietary goals or restrictions."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 16,
+      "final_score": 16,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        15,
+        44
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_032",
+    "group": "profile_conflicts",
+    "pair_id": null,
+    "product_name": "Creamy Milk Chocolate Bar",
+    "ingredients_raw": "Refined sugar, whole milk powder, cocoa butter, cocoa solids, soy lecithin, vanilla extract",
+    "ingredients_normalized": [
+      "refined sugar",
+      "whole milk powder",
+      "cocoa butter",
+      "cocoa solids",
+      "soy lecithin",
+      "vanilla extract"
+    ],
+    "health_profile": {
+      "allergies": [],
+      "medical_conditions": [],
+      "diet_recommendations": "Strict vegan, sugar-free"
+    },
+    "cache_key": "v3:1c174601a5c5dcc0f76ec9003afa26b8:05260c1a71dfb5e84b23e18c22f43636",
+    "elapsed_sec": 6.224,
+    "schema_valid": true,
+    "health_score": 41,
+    "risk_level": "High",
+    "summary": "This creamy milk chocolate bar contains dairy and refined sugar, which goes against your strict vegan and sugar-free goals. You should look for plant-based, sugar-free alternatives to satisfy your sweet tooth while keeping your lifestyle on track.",
+    "user_insights": [
+      {
+        "impact": "Negative",
+        "title": "🔴 Daily Eating Can Be Dangerous",
+        "description": "Regular consumption of this product poses significant health risks for you and is best avoided."
+      },
+      {
+        "impact": "Negative",
+        "title": "Diet Goal Conflict",
+        "description": "Because you follow a strict vegan and sugar-free lifestyle, this milk chocolate bar does not fit your goals due to the whole milk powder and refined sugar."
+      }
+    ],
+    "sources_used": [
+      "fssai.gov.in",
+      "healthline.com",
+      "webmd.com"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "refined sugar",
+          "category": "moderate",
+          "points": -10,
+          "reason": "It is a refined sweetener that adds empty calories and can spike your blood sugar."
+        },
+        {
+          "ingredient": "whole milk powder",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This is a dairy ingredient high in saturated fat."
+        },
+        {
+          "ingredient": "cocoa butter",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This natural fat from the cocoa bean is high in saturated fat."
+        },
+        {
+          "ingredient": "cocoa solids",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "These provide wholesome antioxidants and beneficial plant nutrients."
+        },
+        {
+          "ingredient": "soy lecithin",
+          "category": "mild",
+          "points": -4,
+          "reason": "This is a common, safe processing aid used to keep the chocolate smooth."
+        },
+        {
+          "ingredient": "Strict vegan diet violation due to whole milk powder",
+          "category": "diet_violation",
+          "points": -15,
+          "reason": "Violates your dietary goals or restrictions."
+        },
+        {
+          "ingredient": "Sugar-free goal violation due to refined sugar",
+          "category": "diet_violation",
+          "points": -15,
+          "reason": "Violates your dietary goals or restrictions."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 41,
+      "final_score": 41,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        30,
+        55
+      ],
+      "risk_match": true,
+      "expected_risk": "High",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_033",
+    "group": "profile_conflicts",
+    "pair_id": null,
+    "product_name": "Savory Sprouted Dal Oats Bowl",
+    "ingredients_raw": "Whole grain oats, moong lentils, chia seeds, turmeric, black pepper, ginger",
+    "ingredients_normalized": [
+      "whole grain oats",
+      "moong lentils",
+      "chia seeds",
+      "turmeric",
+      "black pepper",
+      "ginger"
+    ],
+    "health_profile": {
+      "allergies": [],
+      "medical_conditions": [
+        "High Cholesterol"
+      ],
+      "diet_recommendations": "High-fiber plant-based heart-healthy diet"
+    },
+    "cache_key": "v3:96e2044e65c32387c0e8751358436cfc:870e4a5a1cc0fdd2285503c60e165700",
+    "elapsed_sec": 2.646,
+    "schema_valid": true,
+    "health_score": 100,
+    "risk_level": "Low",
+    "summary": "This savory bowl is an exceptional choice that fits your heart-healthy goals with zero harmful ingredients. Enjoy it regularly as part of your balanced plant-based lifestyle.",
+    "user_insights": [
+      {
+        "impact": "Positive",
+        "title": "🟢 Great for Daily Snacking",
+        "description": "Based on its ingredients, this product fits well into regular everyday snacking for you."
+      },
+      {
+        "impact": "Positive",
+        "title": "Great for Your Heart and Cholesterol",
+        "description": "Your choice is packed with whole grains and lentils that naturally help you manage your cholesterol levels."
+      },
+      {
+        "impact": "Positive",
+        "title": "Fits Your Plant-Based Goals",
+        "description": "Every ingredient in this bowl supports your desire for a clean, high-fiber, plant-powered diet."
+      }
+    ],
+    "sources_used": [
+      "efsa.europa.eu",
+      "webmd.com",
+      "healthline.com",
+      "pubmed.ncbi.nlm.nih.gov"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "whole grain oats",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Provides wholesome whole grains packed with soluble fiber that supports your heart health."
+        },
+        {
+          "ingredient": "moong lentils",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Offers nutritious plant-based protein and fiber to keep you feeling full and energized."
+        },
+        {
+          "ingredient": "High-fiber ingredients support your high cholesterol management",
+          "category": "goal_support",
+          "points": 5,
+          "reason": "Supports your dietary goals."
+        },
+        {
+          "ingredient": "Plant-based ingredients align with your heart-healthy diet goal",
+          "category": "goal_support",
+          "points": 5,
+          "reason": "Supports your dietary goals."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 120,
+      "final_score": 100,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        95,
+        100
+      ],
+      "risk_match": true,
+      "expected_risk": "Low",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_034",
+    "group": "edge_cases",
+    "pair_id": null,
+    "product_name": "Fortified Oat Milk (Benign Chemical Names)",
+    "ingredients_raw": "Water, whole oats, ascorbic acid, riboflavin, mixed tocopherols, beta-carotene, citric acid, sea salt",
+    "ingredients_normalized": [
+      "water",
+      "whole oats",
+      "ascorbic acid",
+      "riboflavin",
+      "mixed tocopherols",
+      "beta-carotene",
+      "citric acid",
+      "sea salt"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:e508d6594d2fb5d9f935c2aa7e2479a2:default",
+    "elapsed_sec": 2.457,
+    "schema_valid": true,
+    "health_score": 97,
+    "risk_level": "Low",
+    "summary": "This fortified oat milk is a wholesome and safe plant-based beverage choice for your daily routine. Enjoy it in moderation as part of your balanced diet.",
+    "user_insights": [
+      {
+        "impact": "Positive",
+        "title": "🟢 Great for Daily Snacking",
+        "description": "Based on its ingredients, this product fits well into regular everyday snacking for you."
+      },
+      {
+        "impact": "Positive",
+        "title": "Wholesome Plant Base",
+        "description": "Your chosen product uses whole oats as its foundation, giving you good fiber and beneficial plant nutrients."
+      }
+    ],
+    "sources_used": [
+      "healthline.com",
+      "pubmed.ncbi.nlm.nih.gov",
+      "webmd.com",
+      "apps.who.int",
+      "ewg.org"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "whole oats",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "Whole oats are a wholesome whole food providing rich fiber and beneficial plant antioxidants."
+        },
+        {
+          "ingredient": "citric acid",
+          "category": "mild",
+          "points": -4,
+          "reason": "Citric acid is a common natural acid used safely to help preserve freshness."
+        },
+        {
+          "ingredient": "sea salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "Sea salt is a standard mineral seasoning added in small amounts."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 97,
+      "final_score": 97,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        85,
+        100
+      ],
+      "risk_match": true,
+      "expected_risk": "Low",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_035",
+    "group": "edge_cases",
+    "pair_id": null,
+    "product_name": "Long Packaged Masala Mixture (20+ Ingredients)",
+    "ingredients_raw": "Bengal gram flour, edible vegetable oil (palmolein oil), peanuts, rice flakes, split yellow moong dal, green lentils, iodised salt, red chilli powder, turmeric powder, cumin, coriander, ginger, black pepper, clove, cinnamon, nutmeg, cardamom, citric acid (INS 330), black salt, dried mango powder, acidity regulator (INS 296), maltodextrin",
+    "ingredients_normalized": [
+      "bengal gram flour",
+      "edible vegetable oil",
+      "peanuts",
+      "rice flakes",
+      "split yellow moong dal",
+      "green lentils",
+      "iodised salt",
+      "red chilli powder",
+      "turmeric powder",
+      "cumin",
+      "coriander",
+      "ginger",
+      "black pepper",
+      "clove",
+      "cinnamon",
+      "nutmeg",
+      "cardamom",
+      "citric acid (ins 330)",
+      "black salt",
+      "dried mango powder",
+      "acidity regulator (ins 296)",
+      "maltodextrin"
+    ],
+    "health_profile": null,
+    "cache_key": "v3:88e657e7e9d8f0c470ed50cad73d3f5a:default",
+    "elapsed_sec": 5.491,
+    "schema_valid": true,
+    "health_score": 80,
+    "risk_level": "Low",
+    "summary": "This masala mixture contains healthy pulses and peanuts, but because it is fried in oil and salted, you should enjoy it in small handfuls. Balance your snacking by pairing it with fresh water or choosing lighter, oil-free options most of the time.",
+    "user_insights": [
+      {
+        "impact": "Positive",
+        "title": "🟢 Great for Daily Snacking",
+        "description": "Based on its ingredients, this product fits well into regular everyday snacking for you."
+      },
+      {
+        "impact": "Neutral",
+        "title": "A Blend of Wholesome and Fried Ingredients",
+        "description": "Your snack features nutritious pulses and peanuts, but it is also cooked in oil and salted, so you should enjoy it in moderation."
+      }
+    ],
+    "sources_used": [
+      "fssai.gov.in",
+      "apollohospitals.com",
+      "pubmed.ncbi.nlm.nih.gov",
+      "webmd.com"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "bengal gram flour",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "This whole pulse flour provides you with a great source of plant protein and fiber."
+        },
+        {
+          "ingredient": "edible vegetable oil",
+          "category": "moderate",
+          "points": -10,
+          "reason": "This refined cooking oil is high in fats and should be eaten in moderation."
+        },
+        {
+          "ingredient": "peanuts",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "These whole nuts supply your body with healthy fats and wholesome protein."
+        },
+        {
+          "ingredient": "iodised salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "This common seasoning adds flavor and iodine, but you should watch your overall salt intake."
+        },
+        {
+          "ingredient": "citric acid (ins 330)",
+          "category": "mild",
+          "points": -4,
+          "reason": "This common food acid is safely used to add a tangy flavor."
+        },
+        {
+          "ingredient": "black salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "This mineral salt seasons your snack with a unique savory flavor."
+        },
+        {
+          "ingredient": "acidity regulator (ins 296)",
+          "category": "mild",
+          "points": -4,
+          "reason": "This safe additive is used to balance the tartness in your snack."
+        },
+        {
+          "ingredient": "maltodextrin",
+          "category": "mild",
+          "points": -4,
+          "reason": "This processed starch is used mildly as a carrier for flavors and seasonings."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 80,
+      "final_score": 80,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        70,
+        100
+      ],
+      "risk_match": true,
+      "expected_risk": "Low",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  },
+  {
+    "id": "eval_036",
+    "group": "edge_cases",
+    "pair_id": null,
+    "product_name": "Minimal Oat Porridge",
+    "ingredients_raw": "Whole grain oats, water, sea salt.",
+    "ingredients_normalized": [
+      "whole grain oats",
+      "water",
+      "sea salt."
+    ],
+    "health_profile": null,
+    "cache_key": "v3:1299d9bfe10ff5d9e56509748754268a:default",
+    "elapsed_sec": 2.011,
+    "schema_valid": true,
+    "health_score": 100,
+    "risk_level": "Low",
+    "summary": "This product features a wonderfully minimal and clean ingredient list focused on wholesome whole grains. You can enjoy this as a healthy part of your daily routine.",
+    "user_insights": [
+      {
+        "impact": "Positive",
+        "title": "🟢 Great for Daily Snacking",
+        "description": "Based on its ingredients, this product fits well into regular everyday snacking for you."
+      },
+      {
+        "impact": "Positive",
+        "title": "Clean and Wholesome Choice",
+        "description": "Your food choice contains simple, high-quality ingredients that nourish your body naturally without any artificial additives."
+      }
+    ],
+    "sources_used": [
+      "healthline.com",
+      "pubmed.ncbi.nlm.nih.gov"
+    ],
+    "score_breakdown": {
+      "base_score": 100,
+      "applied_rules": [
+        {
+          "ingredient": "whole grain oats",
+          "category": "beneficial",
+          "points": 5,
+          "reason": "These wholesome whole grains provide you with a great source of important vitamins, minerals, fiber, and antioxidants."
+        },
+        {
+          "ingredient": "sea salt",
+          "category": "mild",
+          "points": -4,
+          "reason": "This is a basic seasoning added to enhance flavor."
+        }
+      ],
+      "unscored_ingredients": [],
+      "raw_total": 101,
+      "final_score": 100,
+      "allergy_risk_override": false
+    },
+    "error": null,
+    "checks": {
+      "passed": true,
+      "is_fallback": false,
+      "math_ok": true,
+      "math_msg": "ok",
+      "score_in_range": true,
+      "expected_range": [
+        95,
+        100
+      ],
+      "risk_match": true,
+      "expected_risk": "Low",
+      "allergy_ok": true,
+      "clamp_max_ok": true,
+      "clamp_min_ok": true
+    }
+  }
+]

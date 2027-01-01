@@ -16,8 +16,8 @@ from __future__ import annotations
 # ==============================================================================
 
 ANALYZER_ROLE = "Senior Food Toxicologist"
-ANALYZER_GOAL = "Evaluate ingredient health risks and calculate personalized health score."
-ANALYZER_BACKSTORY = """You are an expert food toxicologist. You classify ingredients into High, Medium, Low, or None risk based on safety standards (FDA, EFSA, FSSAI), apply user health profile penalties, and calculate health score (1-100)."""
+ANALYZER_GOAL = "Categorize every ingredient by health risk tier and identify personalized health-profile conflicts."
+ANALYZER_BACKSTORY = """You are an expert food toxicologist. You classify each ingredient into harmful, moderate, mild, beneficial, or neutral based on safety standards (FDA, EFSA, FSSAI) and flag user health-profile conflicts. The backend calculates the final numeric score deterministically from your classifications."""
 
 FORMATTER_ROLE = "Health Data Formatter"
 FORMATTER_GOAL = "Format toxicologist findings into schema-compliant JSON."
@@ -29,9 +29,9 @@ FORMATTER_BACKSTORY = """You format toxicological evaluations into valid JSON wi
 # ==============================================================================
 
 def build_health_context_prompt(health_profile: dict | None = None) -> str:
-    """Build personalized user context and scoring rules based on user profile."""
+    """Build personalized user context for conflict detection."""
     if not health_profile:
-        return "USER HEALTH PROFILE: None. Evaluate for general safety."
+        return "USER HEALTH PROFILE: None. Evaluate for general safety and leave all profile_conflicts arrays empty."
 
     allergies = health_profile.get("allergies", [])
     medical_conditions = health_profile.get("medical_conditions", [])
@@ -42,8 +42,7 @@ def build_health_context_prompt(health_profile: dict | None = None) -> str:
 - Conditions: {', '.join(medical_conditions) if medical_conditions else 'None'}
 - Goals/Diet: {diet_recommendations}
 
-SCORING RULES:
-Allergy match: -30 pts. Condition conflict: -20 pts. Diet violation: -15 pts. Goal support: +5 pts."""
+Flag any direct/derivative allergy matches, medical condition conflicts, diet violations, or goal-supporting ingredients accurately in profile_conflicts. Do NOT calculate numeric penalties; the backend applies deterministic points."""
 
 
 def build_analyze_task_prompt(
@@ -52,7 +51,7 @@ def build_analyze_task_prompt(
     health_context: str,
     web_context: str = "",
 ) -> str:
-    """Build the analysis task prompt with user-friendly language and deterministic scoring."""
+    """Build the analysis task prompt where LLM categorizes ingredients and Python scores."""
     web_snippet = f"\nSCIENTIFIC EVIDENCE:\n{web_context}" if web_context else ""
 
     return f"""You are a caring nutritional expert and food safety advisor.
@@ -65,32 +64,17 @@ INGREDIENTS LIST:
 {health_context}
 {web_snippet}
 
-SCIENTIFIC & DETERMINISTIC SCORING ALGORITHM (Score: 1 to 100):
-Start with Base Score = 100.
-Apply the following strict point deductions and bonuses:
-1. HARMFUL CHEMICALS & TOXIC ADDITIVES: Deduct -25 points each (e.g. INS 133 / Brilliant Blue, Tartrazine / Yellow 5, Red 40, TBHQ, BHA, BHT, Potassium Bromate, Trans Fats, Hydrogenated Oils, High Fructose Corn Syrup).
-2. MODERATE CONCERNS & REFINED OILS: Deduct -10 points each (e.g. Palm / Palmolein Oil, Refined Bleached Sugar, Artificial Sweeteners, MSG, Sodium Nitrite, High Saturated Fat).
-3. MILD PROCESSING AGENTS: Deduct -4 points each (e.g. Preservative INS 211, Emulsifier INS 471, Added Iodised Salt, Acidity Regulators).
-4. USER PROFILE PENALTIES:
-   - Direct Allergy Conflict: Deduct -35 points (immediately triggers High Risk).
-   - Medical Condition Conflict: Deduct -20 points (e.g. High Salt for Hypertension, High Sugar/Refined Flour for Diabetes, High Saturated Fat for High Cholesterol).
-   - Diet Violation: Deduct -15 points.
-5. BENEFICIAL NUTRIENT BONUSES:
-   - Add +5 points each for genuine wholesome whole foods (e.g. Whole Pulses/Lentils, Oats, Nuts, Seeds, Natural Spices like Turmeric/Black Pepper).
-6. FINAL SCORE CALCULATION:
-   - Calculate Total Score = 100 - (All Deductions) + (Bonuses).
-   - Clamp final score between 1 and 100.
+INGREDIENT CATEGORIZATION RULES (classify EVERY ingredient in the list into EXACTLY ONE category):
+1. "harmful": Toxic additives & harmful chemicals (e.g. INS 133 / Brilliant Blue, Tartrazine / Yellow 5, Red 40, TBHQ, BHA, BHT, Potassium Bromate, Trans Fats, Hydrogenated Oils, High Fructose Corn Syrup). Do NOT classify plain sugar/refined sugar as harmful.
+2. "moderate": Moderate concerns & refined oils/sugars (e.g. Palm / Palmolein Oil, Refined Wheat Flour / Maida, Refined Bleached Sugar, Sugar, Artificial Sweeteners, MSG, Sodium Nitrite, High Saturated Fat).
+3. "mild": Mild processing agents & added salts/flavors (e.g. Preservative INS 211, Emulsifier INS 471, Salt / Iodised Salt / Sea Salt / Rock Salt, Acidity Regulators, Citric Acid, Artificial Flavors). Do NOT classify plain salts as moderate.
+4. "beneficial": Substantial wholesome whole foods only (e.g. Whole Pulses/Lentils, Oats, Nuts, Seeds, Unsweetened Cocoa Solids/Powder). Do NOT mark trace spices or seasonings as beneficial.
+5. "neutral": Benign everyday base ingredients and trace spices/seasonings (e.g. Water, Rice Flour, Vinegar, Spices, Garlic Powder, Chilli Powder, Asafoetida, Turmeric Powder, Cumin, Coriander, Cardamom, Clove, Cinnamon, Nutmeg).
 
-RISK TIER & MANDATORY VERDICT MAPPING:
-- 🟢 SCORE 75 - 100: "Low" Risk.
-  Verdict Title (First User Insight): "🟢 Great for Daily Snacking" (Impact: "Positive").
-  Verdict Description: Explain in 1-2 simple sentences why this is wholesome and safe for everyday eating.
-- 🟡 SCORE 45 - 74: "Medium" Risk.
-  Verdict Title (First User Insight): "🟡 Only Good for Occasional Eating" (Impact: "Neutral").
-  Verdict Description: Explain in 1-2 simple sentences why eating this daily should be avoided (e.g. due to sodium/oil/sugar), but is fine as an occasional treat.
-- 🔴 SCORE 1 - 44: "High" Risk.
-  Verdict Title (First User Insight): "🔴 Daily Eating Can Be Dangerous" (Impact: "Negative").
-  Verdict Description: Explain in 1-2 clear sentences why regular consumption is dangerous to their body or specific health conditions.
+IMPORTANT:
+- Do NOT calculate a numeric health score or invent a risk tier; the backend computes health_score and risk_level deterministically from your ingredient_classifications and profile_conflicts.
+- Do NOT mention numeric scores (like "65/100") inside summary or user_insights descriptions.
+- Use scientific evidence (including any negations like "no evidence of toxicity") accurately so you do not misclassify safe ingredients as harmful.
 
 COMMUNICATION RULES:
 1. SIMPLE & JARGON-FREE: Write in plain, everyday conversational English. Avoid technical chemistry or medical jargon.
@@ -117,8 +101,19 @@ def build_format_task_prompt(sources: list[dict] | None = None) -> str:
 
     return f"""Format the nutritional analysis into pure, valid JSON matching this exact structure:
 {{
-  "health_score": <integer 1 to 100>,
-  "risk_level": "<Low | Medium | High>",
+  "ingredient_classifications": [
+    {{
+      "ingredient": "<exact ingredient name from the input list>",
+      "category": "<harmful | moderate | mild | beneficial | neutral>",
+      "reason": "<brief 1-sentence reason for this tier>"
+    }}
+  ],
+  "profile_conflicts": {{
+    "allergy_matches": ["<exact matching ingredient name, or empty list>"],
+    "condition_conflicts": ["<concise conflict label, e.g. High salt for hypertension>"],
+    "diet_violations": ["<concise diet violation label>"],
+    "goal_supports": ["<concise goal support label>"]
+  }},
   "issues": [
     {{
       "ingredient": "<exact ingredient name>",
@@ -143,19 +138,14 @@ def build_format_task_prompt(sources: list[dict] | None = None) -> str:
   "user_insights": [
     {{
       "impact": "<Positive | Neutral | Negative>",
-      "title": "<e.g. 🟢 Great for Daily Snacking | 🟡 Only Good for Occasional Eating | 🔴 Daily Eating Can Be Dangerous>",
-      "description": "<simple 1-2 sentence explanation tailored directly to the user>"
-    }},
-    {{
-      "impact": "<Positive | Neutral | Negative>",
-      "title": "<concise title for allergy/condition insight>",
-      "description": "<clear advice using you/your>"
+      "title": "<concise title for overall or allergy/condition insight>",
+      "description": "<clear advice using you/your without mentioning numeric scores>"
     }}
   ],
-  "summary": "<2 simple sentences giving the bottom line and practical advice for you.>",
+  "summary": "<2 simple sentences giving the bottom line and practical advice for you, without mentioning numeric scores.>",
   "sources_used": [{available_sources_str}]
 }}
-Do NOT wrap with markdown fences. Return pure JSON text only."""
+Include EVERY ingredient from the ingredients list inside ingredient_classifications. Do NOT wrap with markdown fences. Return pure JSON text only."""
 
 
 

@@ -84,6 +84,37 @@ class UserInsight(BaseModel):
     description: str = Field(..., description="Detailed explanation of the impact.")
 
 
+class ScoreRuleApplication(BaseModel):
+    """Single deterministic scoring adjustment applied by Python."""
+
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    ingredient: str = Field(..., min_length=1, description="Ingredient or conflict label.")
+    category: str = Field(..., min_length=1, description="Rule category applied.")
+    points: int = Field(..., description="Point delta applied to base score.")
+    reason: str = Field("", description="Short rationale for this adjustment.")
+
+
+class ScoreBreakdown(BaseModel):
+    """Audit trail showing how Python computed health_score."""
+
+    base_score: int = Field(100, description="Starting base score before rules.")
+    applied_rules: list[ScoreRuleApplication] = Field(
+        default_factory=list,
+        description="Deductions and bonuses applied by Python.",
+    )
+    unscored_ingredients: list[str] = Field(
+        default_factory=list,
+        description="Input ingredients omitted from LLM categorization (0 pts).",
+    )
+    raw_total: int = Field(..., description="Unclamped score total.")
+    final_score: int = Field(..., ge=1, le=100, description="Clamped final health score.")
+    allergy_risk_override: bool = Field(
+        False,
+        description="True when a direct allergy match forced risk_level to High.",
+    )
+
+
 class AnalysisResult(BaseModel):
     """Structured output from the analysis pipeline."""
 
@@ -117,6 +148,10 @@ class AnalysisResult(BaseModel):
     )
     sources_used: list[str] = []
     summary: str = Field(..., min_length=1, description="Short narrative summary of the analysis.")
+    score_breakdown: ScoreBreakdown | None = Field(
+        default=None,
+        description="Deterministic Python score audit breakdown.",
+    )
 
 
 class AnalyzeResponse(BaseModel):

@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 from typing import Any
 
 import litellm
@@ -17,22 +19,33 @@ from app.ai.prompts import (
     build_format_task_prompt,
     build_health_context_prompt,
 )
+from app.ai.scorer import apply_deterministic_scoring
 from app.config import settings
 from app.utils.logger import logger
 
 
-def _fallback_analysis_dict() -> dict[str, Any]:
-    return {
+def _fallback_analysis_dict(
+    ingredients: list[str] | None = None,
+    health_profile: dict | None = None,
+) -> dict[str, Any]:
+    base = {
         "health_score": 50,
         "risk_level": "Medium",
         "issues": [],
         "good_ingredients": [],
         "alternatives": [],
+        "user_insights": [],
         "summary": (
             "Automated analysis could not be completed. "
             "Please try scanning again."
         ),
     }
+    if ingredients:
+        scored = apply_deterministic_scoring(base, ingredients, health_profile)
+        # Keep neutral fallback score when no LLM classifications exist unless allergy matched.
+        if scored["score_breakdown"]["allergy_risk_override"]:
+            return scored
+    return base
 
 
 def _extract_json_dict(text: str) -> dict[str, Any] | None:
@@ -112,30 +125,51 @@ Analyze the following product ingredients and produce the required JSON assessme
         models_to_try.append(("groq/qwen/qwen3.8-27b", groq_key))
 
     for model_name, api_key in models_to_try:
-        try:
-            logger.info("Running toxicological analysis with model: {}", model_name)
-            response = litellm.completion(
-                model=model_name,
-                api_key=api_key,
-                messages=[{"role": "user", "content": combined_prompt}],
-                temperature=0.1,
-                max_tokens=4096,
-                timeout=12.0,
-            )
-            raw_text = response.choices[0].message.content or ""
-            parsed = _extract_json_dict(raw_text)
-            if parsed and isinstance(parsed.get("health_score"), (int, float)):
-                logger.info(
-                    "Analysis successfully completed using {} — score={}",
-                    model_name,
-                    parsed.get("health_score"),
-                )
-                return parsed
-            logger.warning("Failed to parse valid JSON from {}; trying next model...", model_name)
-        except Exception as exc:
-            logger.warning("Model {} error: {}; trying next available model...", model_name, exc)
+        is_groq = model_name.startswith("groq/")
+        max_tokens = 900 if is_groq else 4096
+        attempts = 2 if model_name.startswith("gemini/") else 1
 
-    # Fallback to CrewAI sequential process if direct calls failed
+        for attempt in range(1, attempts + 1):
+            try:
+                logger.info("Running toxicological analysis with model: {} (attempt {}/{})", model_name, attempt, attempts)
+                response = litellm.completion(
+                    model=model_name,
+                    api_key=api_key,
+                    messages=[{"role": "user", "content": combined_prompt}],
+                    temperature=0.1,
+                    max_tokens=max_tokens,
+                    timeout=12.0,
+                )
+                raw_text = response.choices[0].message.content or ""
+                parsed = _extract_json_dict(raw_text)
+                if (
+                    parsed
+                    and isinstance(parsed.get("ingredient_classifications"), list)
+                    and isinstance(parsed.get("summary"), str)
+                    and parsed.get("summary", "").strip()
+                ):
+                    scored = apply_deterministic_scoring(parsed, ingredients, health_profile)
+                    logger.info(
+                        "Analysis completed using {} — deterministic score={} risk={} unscored={}",
+                        model_name,
+                        scored["health_score"],
+                        scored["risk_level"],
+                        len(scored["score_breakdown"]["unscored_ingredients"]),
+                    )
+                    return scored
+                logger.warning("Failed to parse valid classified JSON from {}; trying next model...", model_name)
+                break
+            except Exception as exc:
+                err_msg = str(exc)
+                is_transient_503 = "503" in err_msg or "UNAVAILABLE" in err_msg or "high demand" in err_msg.lower()
+                if is_transient_503 and attempt < attempts:
+                    logger.warning("Transient 503 from {}; retrying in 1.2s...", model_name)
+                    time.sleep(1.2)
+                    continue
+                logger.warning("Model {} error: {}; trying next available model...", model_name, exc)
+                break
+
+    # Fallback to CrewAI sequential process with hard timeout so requests cannot hang
     try:
         from app.ai.agents import get_agents
         from app.ai.tasks import get_tasks
@@ -158,11 +192,26 @@ Analyze the following product ingredients and produce the required JSON assessme
             verbose=False,
             tracing=False,
         )
-        raw_out = crew.kickoff()
+        executor = ThreadPoolExecutor(max_workers=1)
+        try:
+            future = executor.submit(crew.kickoff)
+            raw_out = future.result(timeout=25.0)
+        except FuturesTimeoutError:
+            logger.error("CrewAI fallback timed out after 25s; returning deterministic fallback")
+            return _fallback_analysis_dict(ingredients=ingredients, health_profile=health_profile)
+        finally:
+            executor.shutdown(wait=False, cancel_futures=True)
+
         parsed = _extract_json_dict(str(raw_out))
         if parsed:
-            return parsed
+            scored = apply_deterministic_scoring(parsed, ingredients, health_profile)
+            logger.info(
+                "CrewAI fallback completed — deterministic score={} risk={}",
+                scored["health_score"],
+                scored["risk_level"],
+            )
+            return scored
     except Exception as exc:
         logger.error("CrewAI fallback also failed: {}", exc)
 
-    return _fallback_analysis_dict()
+    return _fallback_analysis_dict(ingredients=ingredients, health_profile=health_profile)
