@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import io
 import re
@@ -93,12 +94,16 @@ async def extract_text_from_image(image_bytes: bytes) -> dict:
     b64 = base64.standard_b64encode(opt_bytes).decode("ascii")
     data_url = f"data:{mime};base64,{b64}"
 
-    if use_gemini:
-        model_name = "gemini/gemini-3.6-flash"
-        api_key = settings.gemini_api_key.strip()
-    else:
-        model_name = "groq/qwen/qwen3.6-27b"
-        api_key = settings.groq_api_key.strip()
+    gemini_key = settings.gemini_api_key.strip()
+    groq_key = settings.groq_api_key.strip()
+
+    models_to_try: list[tuple[str, str]] = []
+    if gemini_key:
+        models_to_try.append(("gemini/gemini-3.5-flash-lite", gemini_key))
+        models_to_try.append(("gemini/gemini-3.6-flash", gemini_key))
+        models_to_try.append(("gemini/gemini-flash-latest", gemini_key))
+    if groq_key:
+        models_to_try.append(("groq/qwen/qwen3.6-27b", groq_key))
 
     messages = [
         {
@@ -110,18 +115,44 @@ async def extract_text_from_image(image_bytes: bytes) -> dict:
         }
     ]
 
-    try:
-        response = await litellm.acompletion(
-            model=model_name,
-            api_key=api_key,
-            messages=messages,
-            temperature=0.0,
-            max_tokens=800,
-        )
-        raw = response.choices[0].message.content or ""
-    except Exception as exc:
-        logger.exception("Vision OCR API error: {}", exc)
-        return {"extracted_text": None, "confidence": 0.0, "found": False}
+    raw: str | None = None
+    last_error: str | None = None
+    for model_name, api_key in models_to_try:
+        attempts = 2 if model_name.startswith("gemini/") else 1
+        for attempt in range(1, attempts + 1):
+            try:
+                logger.info("Vision OCR calling model={} (attempt {}/{})", model_name, attempt, attempts)
+                response = await litellm.acompletion(
+                    model=model_name,
+                    api_key=api_key,
+                    messages=messages,
+                    temperature=0.0,
+                    max_tokens=800,
+                    timeout=15.0,
+                )
+                raw = response.choices[0].message.content or ""
+                last_error = None
+                break
+            except Exception as exc:
+                err_msg = str(exc)
+                last_error = err_msg
+                is_transient_503 = (
+                    "503" in err_msg
+                    or "UNAVAILABLE" in err_msg
+                    or "high demand" in err_msg.lower()
+                )
+                if is_transient_503 and attempt < attempts:
+                    logger.warning("Vision OCR transient 503 from {}; retrying in 1.0s...", model_name)
+                    await asyncio.sleep(1.0)
+                    continue
+                logger.warning("Vision OCR model {} failed: {}; trying next model...", model_name, err_msg[:200])
+                break
+        if raw is not None:
+            break
+
+    if raw is None:
+        logger.error("All Vision OCR models failed; last_error={}", (last_error or "unknown")[:200])
+        return {"extracted_text": None, "confidence": 0.0, "found": False, "error": "provider_unavailable"}
 
     raw = _strip_thinking_tags(raw)
     stripped = raw.strip().strip('"').strip("'")

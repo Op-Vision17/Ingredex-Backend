@@ -73,6 +73,12 @@ async def scan_ocr(
 
     result = await extract_text_from_image(data)
 
+    if result.get("error") == "provider_unavailable":
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="OCR service is temporarily busy. Please try again in a few seconds.",
+        )
+
     if not result.get("found"):
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
