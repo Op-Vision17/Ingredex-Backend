@@ -8,19 +8,21 @@ import io
 import re
 
 import litellm
-from PIL import Image
+from PIL import Image, ImageOps
 
 from app.ai.prompts import OCR_EXTRACTION_PROMPT
 from app.config import settings
 from app.utils.logger import logger
 
 
-def _optimize_image_for_vision(image_bytes: bytes, max_dimension: int = 1024) -> tuple[bytes, str]:
+def _optimize_image_for_vision(image_bytes: bytes, max_dimension: int = 1600) -> tuple[bytes, str]:
     """
     Optimize packaging images for vision OCR.
+    Preserves upright orientation via EXIF transpose and keeps high legibility.
     """
     try:
         with Image.open(io.BytesIO(image_bytes)) as img:
+            img = ImageOps.exif_transpose(img)
             if img.mode in ("RGBA", "P", "LA"):
                 img = img.convert("RGB")
 
@@ -31,9 +33,11 @@ def _optimize_image_for_vision(image_bytes: bytes, max_dimension: int = 1024) ->
                 new_height = int(height * scale)
                 img = img.resize((new_width, new_height), Image.Resampling.LANCZOS)
                 logger.info("Scaled image from {}x{} to {}x{} for optimal vision OCR", width, height, new_width, new_height)
+            else:
+                logger.info("Keeping original image resolution {}x{} for vision OCR", width, height)
 
             out_buf = io.BytesIO()
-            img.save(out_buf, format="JPEG", quality=90, optimize=True)
+            img.save(out_buf, format="JPEG", quality=92, optimize=True)
             return out_buf.getvalue(), "image/jpeg"
     except Exception as exc:
         logger.warning("Image optimization fallback: {}", exc)
@@ -90,7 +94,7 @@ async def extract_text_from_image(image_bytes: bytes) -> dict:
         logger.error("Neither GEMINI_API_KEY nor GROQ_API_KEY is set; cannot run Vision OCR")
         return {"extracted_text": None, "confidence": 0.0, "found": False}
 
-    opt_bytes, mime = _optimize_image_for_vision(image_bytes, max_dimension=1024)
+    opt_bytes, mime = _optimize_image_for_vision(image_bytes, max_dimension=1600)
     b64 = base64.standard_b64encode(opt_bytes).decode("ascii")
     data_url = f"data:{mime};base64,{b64}"
 
@@ -115,10 +119,12 @@ async def extract_text_from_image(image_bytes: bytes) -> dict:
         }
     ]
 
-    raw: str | None = None
+    cleaned_text: str | None = None
+    any_model_succeeded = False
     last_error: str | None = None
     for model_name, api_key in models_to_try:
         attempts = 2 if model_name.startswith("gemini/") else 1
+        candidate_raw: str | None = None
         for attempt in range(1, attempts + 1):
             try:
                 logger.info("Vision OCR calling model={} (attempt {}/{})", model_name, attempt, attempts)
@@ -130,7 +136,8 @@ async def extract_text_from_image(image_bytes: bytes) -> dict:
                     max_tokens=800,
                     timeout=15.0,
                 )
-                raw = response.choices[0].message.content or ""
+                candidate_raw = response.choices[0].message.content or ""
+                any_model_succeeded = True
                 last_error = None
                 break
             except Exception as exc:
@@ -147,28 +154,33 @@ async def extract_text_from_image(image_bytes: bytes) -> dict:
                     continue
                 logger.warning("Vision OCR model {} failed: {}; trying next model...", model_name, err_msg[:200])
                 break
-        if raw is not None:
+
+        if candidate_raw is None:
+            continue
+
+        stripped_raw = _strip_thinking_tags(candidate_raw)
+        stripped = stripped_raw.strip().strip('"').strip("'")
+        compact = re.sub(r"\s+", "", stripped.upper())
+        if not compact or compact == "NO_INGREDIENTS_FOUND" or "NO_INGREDIENTS_FOUND" in compact:
+            logger.info("Vision OCR ({}): NO_INGREDIENTS_FOUND; trying next model for second opinion", model_name)
+            continue
+
+        cleaned = _clean_extracted_text(stripped_raw)
+        if cleaned:
+            cleaned_text = cleaned
+            logger.info("Vision OCR ({}): extracted ingredients text (len={})", model_name, len(cleaned))
             break
 
-    if raw is None:
+    if not any_model_succeeded:
         logger.error("All Vision OCR models failed; last_error={}", (last_error or "unknown")[:200])
         return {"extracted_text": None, "confidence": 0.0, "found": False, "error": "provider_unavailable"}
 
-    raw = _strip_thinking_tags(raw)
-    stripped = raw.strip().strip('"').strip("'")
-    compact = re.sub(r"\s+", "", stripped.upper())
-    if not compact or compact == "NO_INGREDIENTS_FOUND" or "NO_INGREDIENTS_FOUND" in compact:
-        logger.info("Vision OCR: no ingredients list detected (NO_INGREDIENTS_FOUND)")
+    if not cleaned_text:
+        logger.info("Vision OCR: no ingredients list detected across available models")
         return {"extracted_text": None, "confidence": 0.0, "found": False}
 
-    cleaned = _clean_extracted_text(raw)
-    if not cleaned:
-        logger.info("Vision OCR: empty response after cleaning")
-        return {"extracted_text": None, "confidence": 0.0, "found": False}
-
-    logger.info("Vision OCR: extracted ingredients text (len={})", len(cleaned))
     return {
-        "extracted_text": cleaned,
+        "extracted_text": cleaned_text,
         "confidence": 0.95,
         "found": True,
     }

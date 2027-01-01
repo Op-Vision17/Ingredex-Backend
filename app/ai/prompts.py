@@ -153,7 +153,9 @@ Include EVERY ingredient from the ingredients list inside ingredient_classificat
 # Service Prompts (OCR & Web Search)
 # ==============================================================================
 
-OCR_EXTRACTION_PROMPT = """Extract and output ONLY the verbatim raw ingredients list text from this packaging image.
-Do not explain, do not reason, do not add introductory text. If no ingredients list is visible, return exactly 'NO_INGREDIENTS_FOUND'."""
+OCR_EXTRACTION_PROMPT = """Transcribe ONLY the verbatim food ingredients list text visible in this packaging image.
+Read carefully even if the text is small, slightly tilted, rotated, curved, or zoomed in without the 'Ingredients:' heading.
+Do not explain, do not reason, do not add introductory text.
+Return 'NO_INGREDIENTS_FOUND' ONLY if there is genuinely no readable food ingredient text anywhere in the image."""
 
 WEB_SEARCH_QUERY_TEMPLATE = "{ingredients} food safety toxicology health effects risks benefits"
